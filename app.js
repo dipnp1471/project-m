@@ -1744,7 +1744,8 @@ function setupAdminTabPanelNavigation() {
   catFilter.onchange = renderAdminManageQuestionsList;
   typeFilter.onchange = renderAdminManageQuestionsList;
   if (igStatusFilter) igStatusFilter.onchange = renderAdminManageQuestionsList;
-  
+
+  initAdminBulkReelControls();
   updateAdminFlaggedBadge();
 }
 
@@ -1888,6 +1889,117 @@ function refreshAllPublishedUI(questionId = null) {
   }
 }
 
+// --- ADMIN BULK REEL SELECTION & COLOUR CONTROLS ---
+const adminSelectedQuestionIds = new Set();
+let adminVisibleQuestionIds = [];
+let adminBulkControlsInitialized = false;
+
+function initAdminBulkReelControls() {
+  const themeGrid = document.getElementById("admin-reel-theme-grid");
+  if (themeGrid && typeof renderThemeSwatchesInto === "function" && themeGrid.children.length === 0) {
+    renderThemeSwatchesInto(themeGrid);
+  }
+  if (typeof syncAllThemeGridsUI === "function") {
+    syncAllThemeGridsUI();
+  }
+
+  if (adminBulkControlsInitialized) {
+    updateAdminBulkSelectionUI();
+    return;
+  }
+  adminBulkControlsInitialized = true;
+
+  const selectAllVisible = document.getElementById("admin-select-all-visible");
+  if (selectAllVisible) {
+    selectAllVisible.addEventListener("change", () => {
+      if (selectAllVisible.checked) {
+        adminVisibleQuestionIds.forEach(id => adminSelectedQuestionIds.add(id));
+      } else {
+        adminVisibleQuestionIds.forEach(id => adminSelectedQuestionIds.delete(id));
+      }
+      renderAdminManageQuestionsList();
+    });
+  }
+
+  const selectUnpostedBtn = document.getElementById("admin-select-unposted-btn");
+  if (selectUnpostedBtn) {
+    selectUnpostedBtn.addEventListener("click", () => {
+      adminVisibleQuestionIds.forEach(id => {
+        if (!isQuestionPublishedToIg(id)) {
+          adminSelectedQuestionIds.add(id);
+        }
+      });
+      renderAdminManageQuestionsList();
+    });
+  }
+
+  const clearSelBtn = document.getElementById("admin-clear-selection-btn");
+  if (clearSelBtn) {
+    clearSelBtn.addEventListener("click", () => {
+      adminSelectedQuestionIds.clear();
+      renderAdminManageQuestionsList();
+    });
+  }
+
+  const bulkPostBtn = document.getElementById("admin-bulk-post-reels-btn");
+  if (bulkPostBtn) {
+    bulkPostBtn.addEventListener("click", () => {
+      const selectedIds = [...adminSelectedQuestionIds].filter(id =>
+        state.questions.some(q => q.id === id)
+      );
+      if (selectedIds.length === 0) {
+        alert("Select at least one question to post as a Reel.");
+        return;
+      }
+      const rotateColors = Boolean(document.getElementById("admin-rotate-colors-checkbox")?.checked);
+      if (typeof publishBatchReelsToInstagram === "function") {
+        publishBatchReelsToInstagram(selectedIds, {
+          rotateColors,
+          onQuestionPublished: (qId) => {
+            adminSelectedQuestionIds.delete(qId);
+            updateAdminBulkSelectionUI();
+          },
+        });
+      } else {
+        alert("Batch Reel publisher is not loaded.");
+      }
+    });
+  }
+
+  updateAdminBulkSelectionUI();
+}
+
+function updateAdminBulkSelectionUI() {
+  // Prune any IDs that no longer exist in state.questions
+  const existingIds = new Set(state.questions.map(q => q.id));
+  for (const id of [...adminSelectedQuestionIds]) {
+    if (!existingIds.has(id)) adminSelectedQuestionIds.delete(id);
+  }
+
+  const totalSelected = adminSelectedQuestionIds.size;
+  const countPill = document.getElementById("admin-selected-count-pill");
+  const postCountSpan = document.getElementById("admin-bulk-post-count");
+  const postBtn = document.getElementById("admin-bulk-post-reels-btn");
+  const clearBtn = document.getElementById("admin-clear-selection-btn");
+  const selectAllVisible = document.getElementById("admin-select-all-visible");
+
+  if (countPill) {
+    countPill.textContent = `${totalSelected} selected`;
+    countPill.classList.toggle("ig-pill-ok", totalSelected > 0);
+    countPill.classList.toggle("ig-pill-muted", totalSelected === 0);
+  }
+  if (postCountSpan) postCountSpan.textContent = String(totalSelected);
+  if (postBtn) postBtn.disabled = totalSelected === 0;
+  if (clearBtn) clearBtn.style.display = totalSelected > 0 ? "inline-flex" : "none";
+
+  if (selectAllVisible) {
+    const visibleCount = adminVisibleQuestionIds.length;
+    const selectedVisibleCount = adminVisibleQuestionIds.filter(id => adminSelectedQuestionIds.has(id)).length;
+    selectAllVisible.checked = visibleCount > 0 && selectedVisibleCount === visibleCount;
+    selectAllVisible.indeterminate = selectedVisibleCount > 0 && selectedVisibleCount < visibleCount;
+  }
+}
+
 // --- ADMIN QUESTION INVENTORY MANAGER ---
 function renderAdminManageQuestionsList() {
   const container = document.getElementById("admin-questions-list-container");
@@ -1923,16 +2035,20 @@ function renderAdminManageQuestionsList() {
   }
   
   if (filtered.length === 0) {
+    adminVisibleQuestionIds = [];
+    updateAdminBulkSelectionUI();
     container.innerHTML = '<p style="text-align: center; padding: 40px 0; color: var(--text-tertiary);">No questions match the current filters.</p>';
     return;
   }
   
   // Render list (latest first)
   const sorted = [...filtered].reverse();
+  adminVisibleQuestionIds = sorted.map(q => q.id);
   
   sorted.forEach(q => {
+    const isSelected = adminSelectedQuestionIds.has(q.id);
     const card = document.createElement("div");
-    card.className = "admin-question-card";
+    card.className = `admin-question-card${isSelected ? " is-selected" : ""}`;
     
     const isCustom = q.id.startsWith("q_custom_");
     const badgeText = isCustom ? "Custom" : "Base";
@@ -1942,6 +2058,9 @@ function renderAdminManageQuestionsList() {
     
     card.innerHTML = `
       <div class="admin-question-card-header">
+        <div class="admin-question-select-col">
+          <input type="checkbox" class="admin-question-checkbox" data-id="${q.id}" ${isSelected ? "checked" : ""} title="Select question for batch Reel publishing" aria-label="Select question ${q.id}">
+        </div>
         <div style="flex: 1;">
           <div class="admin-question-info" style="margin-bottom: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
             <span class="admin-question-badge" style="background-color: var(--primary-light); color: var(--primary);">${q.id}</span>
@@ -1974,6 +2093,17 @@ function renderAdminManageQuestionsList() {
       </div>
     `;
     
+    const checkbox = card.querySelector(".admin-question-checkbox");
+    checkbox.addEventListener("change", () => {
+      if (checkbox.checked) {
+        adminSelectedQuestionIds.add(q.id);
+        card.classList.add("is-selected");
+      } else {
+        adminSelectedQuestionIds.delete(q.id);
+        card.classList.remove("is-selected");
+      }
+      updateAdminBulkSelectionUI();
+    });
     card.querySelector(".ig-posted-toggle").addEventListener("click", () => toggleQuestionPublishedToIg(q.id));
     card.querySelector(".admin-post-reel-btn").addEventListener("click", () => openInstagramModal(q.id, { tab: "video", autoPublish: true }));
     card.querySelector(".admin-share-btn").addEventListener("click", () => openInstagramModal(q.id, { tab: "video" }));
@@ -1982,6 +2112,8 @@ function renderAdminManageQuestionsList() {
     
     container.appendChild(card);
   });
+
+  updateAdminBulkSelectionUI();
 }
 
 // --- ADMIN FLAGGED SCENARIOS REVIEW ---

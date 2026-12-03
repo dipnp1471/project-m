@@ -441,6 +441,7 @@ function loadVideoPreferences() {
     if (typeof instaState !== "undefined") {
       const instaKeys = [
         "theme",
+        "customColor",
         "font",
         "handle",
         "websiteUrl",
@@ -488,6 +489,7 @@ function saveVideoPreferences() {
     };
     if (typeof instaState !== "undefined") {
       prefs.theme = instaState.theme;
+      prefs.customColor = instaState.customColor;
       prefs.font = instaState.font;
       prefs.handle = instaState.handle;
       prefs.websiteUrl = instaState.websiteUrl;
@@ -597,33 +599,12 @@ function initStudioTabs() {
 // Populate Theme Grid in Video Studio
 function initVideoThemeGrid() {
   const grid = document.getElementById("video-theme-grid");
-  if (!grid || typeof INSTA_THEMES === "undefined") return;
-
-  grid.innerHTML = "";
-  INSTA_THEMES.forEach((theme) => {
-    const swatch = document.createElement("div");
-    swatch.className = `theme-swatch${theme.id === instaState.theme ? " active" : ""}`;
-    swatch.style.background = theme.gradient;
-    swatch.title = theme.label;
-    swatch.dataset.themeId = theme.id;
-    swatch.addEventListener("click", () => {
-      grid.querySelectorAll(".theme-swatch").forEach((s) => s.classList.remove("active"));
-      swatch.classList.add("active");
-      instaState.theme = theme.id;
-
-      // Sync carousel swatches too
-      const carGrid = document.getElementById("insta-theme-grid");
-      if (carGrid) {
-        carGrid.querySelectorAll(".theme-swatch").forEach((s) => {
-          s.classList.toggle("active", s.dataset.themeId === theme.id);
-        });
-      }
-      if (typeof rebuildAllSlides === "function") rebuildAllSlides();
-      saveVideoPreferences();
-      renderVideoFrameAt(videoState.currentTime);
-    });
-    grid.appendChild(swatch);
-  });
+  if (!grid) return;
+  if (typeof renderThemeSwatchesInto === "function") {
+    renderThemeSwatchesInto(grid);
+    if (typeof syncAllThemeGridsUI === "function") syncAllThemeGridsUI();
+    return;
+  }
 }
 
 // Sync controls when opening Video Studio
@@ -731,12 +712,9 @@ function syncVideoControlsWithInstaState() {
   applyVideoModeUI();
   syncVideoPublishedToggleUI();
 
-  // Update active swatch
-  const grid = document.getElementById("video-theme-grid");
-  if (grid) {
-    grid.querySelectorAll(".theme-swatch").forEach((s) => {
-      s.classList.toggle("active", s.dataset.themeId === instaState.theme);
-    });
+  // Update active swatch across all theme grids
+  if (typeof syncAllThemeGridsUI === "function") {
+    syncAllThemeGridsUI();
   }
 }
 
@@ -1394,12 +1372,9 @@ function drawReelFrame(ctx, q, time, width, height) {
   ctx.clearRect(0, 0, width, height);
 
   // 1. Background Theme Gradient
-  const currentTheme = (typeof INSTA_THEMES !== "undefined"
-    ? INSTA_THEMES.find((t) => t.id === instaState.theme)
-    : null) || {
-    gradient: "linear-gradient(135deg, #110c2c 0%, #1e1b4b 40%, #312e81 80%, #4338ca 100%)",
-  };
-  drawThemeBackground(ctx, currentTheme.id, width, height);
+  const activeThemeId = typeof instaState !== "undefined" ? instaState.theme : "indigo-dusk";
+  const activeCustomColor = typeof instaState !== "undefined" ? instaState.customColor : "#0ea5e9";
+  drawThemeBackground(ctx, activeThemeId, width, height, activeCustomColor);
 
   // 2. Decorative Border & Vignette
   ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
@@ -1476,9 +1451,15 @@ function drawReelFrame(ctx, q, time, width, height) {
 }
 
 // Background gradient helper
-function drawThemeBackground(ctx, themeId, width, height) {
+function drawThemeBackground(ctx, themeId, width, height, customColor = null) {
   let grad = ctx.createLinearGradient(0, 0, width, height);
-  if (themeId === "midnight-emerald") {
+  if (themeId === "custom" && typeof buildCustomColorStops === "function") {
+    const [c0, c1, c2, c3] = buildCustomColorStops(customColor || (typeof instaState !== "undefined" ? instaState.customColor : "#0ea5e9"));
+    grad.addColorStop(0, c0);
+    grad.addColorStop(0.4, c1);
+    grad.addColorStop(0.8, c2);
+    grad.addColorStop(1, c3);
+  } else if (themeId === "midnight-emerald") {
     grad.addColorStop(0, "#011c15");
     grad.addColorStop(0.4, "#022c22");
     grad.addColorStop(0.8, "#064e3b");
@@ -3393,5 +3374,455 @@ async function publishReelToInstagram() {
     setVideoActionButtonsDisabled(false);
     if (publishBtn) publishBtn.innerHTML = originalBtnHTML;
     resetVideoToStart();
+  }
+}
+
+// --- BATCH REEL PUBLISHER (Multi-Question Queue from Admin Panel) ---
+const batchReelState = {
+  isRunning: false,
+  cancelRequested: false,
+  modalInitialized: false,
+};
+
+function initBatchReelModalControls() {
+  if (batchReelState.modalInitialized) return;
+  batchReelState.modalInitialized = true;
+
+  const modal = document.getElementById("batch-reel-modal");
+  const closeBtn = document.getElementById("close-batch-reel-modal");
+  const doneBtn = document.getElementById("batch-reel-done-btn");
+  const cancelBtn = document.getElementById("batch-reel-cancel-btn");
+
+  const closeModalIfAllowed = () => {
+    if (batchReelState.isRunning) {
+      if (confirm("Batch publishing is still running. Stop after/cancel the current Reel?")) {
+        requestCancelBatchReelPublish();
+      }
+      return;
+    }
+    if (modal) modal.style.display = "none";
+  };
+
+  if (closeBtn) closeBtn.addEventListener("click", closeModalIfAllowed);
+  if (doneBtn) {
+    doneBtn.addEventListener("click", () => {
+      if (modal) modal.style.display = "none";
+    });
+  }
+  if (cancelBtn) {
+    cancelBtn.addEventListener("click", requestCancelBatchReelPublish);
+  }
+}
+
+function requestCancelBatchReelPublish() {
+  if (!batchReelState.isRunning) return;
+  batchReelState.cancelRequested = true;
+  videoState.isExporting = false;
+  const cancelBtn = document.getElementById("batch-reel-cancel-btn");
+  if (cancelBtn) {
+    cancelBtn.disabled = true;
+    cancelBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Stopping...';
+  }
+  const stepEl = document.getElementById("batch-reel-current-step");
+  if (stepEl) {
+    stepEl.innerHTML = '<span style="color: #f59e0b;"><i class="fa-solid fa-hand"></i> Stopping batch...</span>';
+  }
+}
+
+async function publishPreparedReelToInstagram(q, caption, shareToFeed, onStep) {
+  const report = (pct, htmlMsg) => {
+    if (typeof onStep === "function") onStep(pct, htmlMsg);
+  };
+
+  videoState.isExporting = true;
+  try {
+    const modeLabel = videoState.videoMode === "static"
+      ? `Static Reel (${videoState.staticDuration}s)`
+      : "Animated Reel";
+    report(4, `<i class="fa-solid fa-bolt fa-fade" style="color: #ec4899;"></i> Step 1/4: Encoding ${modeLabel} to Instagram H.264 MP4...`);
+
+    const { blob, mimeType, baseFilename, isInstagramReadyMp4 } = await renderReelVideo((pct, cur, tot) => {
+      const uiPct = Math.round(pct * 0.4);
+      report(uiPct, `<i class="fa-solid fa-spinner fa-spin" style="color: #ec4899;"></i> Step 1/4: Encoding MP4... ${pct.toFixed(0)}% (${cur.toFixed(1)}s / ${tot.toFixed(1)}s)`);
+    });
+
+    if (batchReelState.cancelRequested) {
+      throw new Error("Batch stopped by user.");
+    }
+
+    if (igServerState.mode === "vercel") {
+      if (!isInstagramReadyMp4 && mimeType !== "video/mp4") {
+        throw new Error("Browser does not support WebCodecs H.264 MP4 encoding. Use Chrome or Edge for Vercel cloud publishing.");
+      }
+      const passcode = getStoredPasscode();
+      const totalMb = (blob.size / (1024 * 1024)).toFixed(1);
+      report(45, `<i class="fa-solid fa-cloud-arrow-up fa-fade" style="color: #8b5cf6;"></i> Step 2/4: Uploading MP4 (0% of ${totalMb} MB) to Vercel Blob...`);
+
+      const uploadedBlobUrl = await uploadMp4ToVercelBlob(blob, baseFilename, passcode, (loaded, total) => {
+        const pct = total > 0 ? Math.min(100, Math.round((loaded / total) * 100)) : 0;
+        const uiPct = Math.min(65, Math.round(45 + (pct / 100) * 20));
+        const loadedMb = (loaded / (1024 * 1024)).toFixed(1);
+        report(uiPct, `<i class="fa-solid fa-cloud-arrow-up fa-fade" style="color: #8b5cf6;"></i> Step 2/4: Uploading MP4 (${pct}% • ${loadedMb} / ${totalMb} MB)...`);
+      });
+
+      report(68, '<i class="fa-brands fa-instagram fa-fade" style="color: #ec4899;"></i> Step 3/4: Creating Instagram Reel container...');
+      const createResp = await fetch("/api/ig-create", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Admin-Passcode": passcode,
+        },
+        body: JSON.stringify({
+          video_url: uploadedBlobUrl,
+          caption: caption,
+          share_to_feed: shareToFeed,
+        }),
+      });
+      const createData = await createResp.json();
+      if (!createResp.ok || !createData.ok || !createData.container_id) {
+        throw new Error(createData.error || "Failed to create Instagram Reel container.");
+      }
+
+      const containerId = createData.container_id;
+      let done = false;
+      let attempts = 0;
+      let permalink = "";
+      let mediaId = "";
+
+      while (!done && attempts < 45) {
+        attempts++;
+        await new Promise((r) => setTimeout(r, 3000));
+
+        const pubResp = await fetch("/api/ig-publish", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Admin-Passcode": passcode,
+          },
+          body: JSON.stringify({
+            container_id: containerId,
+            blob_url: uploadedBlobUrl,
+          }),
+        });
+        const pubData = await pubResp.json();
+        if (!pubResp.ok && pubData.status !== "processing") {
+          throw new Error(pubData.error || "Instagram publishing failed.");
+        }
+
+        if (pubData.status === "done") {
+          done = true;
+          permalink = pubData.permalink || "";
+          mediaId = pubData.media_id || "";
+        } else {
+          const uiPct = Math.min(95, 70 + Math.round((attempts / 45) * 25));
+          report(uiPct, `<i class="fa-solid fa-spinner fa-spin" style="color: #8b5cf6;"></i> Step 4/4: Instagram processing Reel (${pubData.status_code || "IN_PROGRESS"})...`);
+        }
+      }
+
+      if (!done) {
+        throw new Error("Timed out waiting for Instagram to finish processing Reel.");
+      }
+      report(100, '<i class="fa-solid fa-circle-check" style="color: #10b981;"></i> Published live to Instagram!');
+      return { permalink, mediaId };
+    }
+
+    // Local server.py flow
+    report(45, '<i class="fa-solid fa-cloud-arrow-up fa-fade" style="color: #8b5cf6;"></i> Step 2/4: Sending to local Instagram publisher...');
+    const startResp = await fetch("/api/publish-reel", {
+      method: "POST",
+      headers: {
+        "Content-Type": mimeType,
+        "X-Reel-Meta": encodeReelMetaHeader({
+          filename: baseFilename,
+          caption: caption,
+          share_to_feed: shareToFeed,
+          already_ig_mp4: isInstagramReadyMp4,
+        }),
+      },
+      body: blob,
+    });
+    const startData = await startResp.json();
+    if (!startResp.ok || !startData.ok || !startData.job_id) {
+      throw new Error(startData.error || "Failed to start Instagram publish job.");
+    }
+
+    const jobId = startData.job_id;
+    let done = false;
+    let permalink = "";
+    let mediaId = "";
+
+    while (!done) {
+      await new Promise((r) => setTimeout(r, 1500));
+      const jobResp = await fetch(`/api/job/${jobId}`, { cache: "no-store" });
+      const job = await jobResp.json();
+      if (!jobResp.ok) throw new Error(job.error || "Lost connection to publish job.");
+
+      const uiPct = Math.min(100, Math.round(40 + (job.progress || 0) * 0.6));
+      if (job.status === "done") {
+        done = true;
+        permalink = job.permalink || "";
+        mediaId = job.media_id || "";
+      } else if (job.status === "error") {
+        throw new Error(job.error || job.message || "Publishing failed.");
+      } else {
+        report(uiPct, `<i class="fa-solid fa-spinner fa-spin" style="color: #8b5cf6;"></i> ${job.message || "Publishing to Instagram..."}`);
+      }
+    }
+
+    report(100, '<i class="fa-solid fa-circle-check" style="color: #10b981;"></i> Published live to Instagram!');
+    return { permalink, mediaId };
+  } finally {
+    videoState.isExporting = false;
+  }
+}
+
+async function publishBatchReelsToInstagram(questionIds, options = {}) {
+  initBatchReelModalControls();
+
+  if (batchReelState.isRunning || videoState.isExporting) {
+    alert("A Reel publish is already in progress. Please wait for it to finish.");
+    return;
+  }
+
+  const questions = (questionIds || [])
+    .map((id) => state.questions.find((q) => q.id === id))
+    .filter(Boolean);
+
+  if (questions.length === 0) {
+    alert("No valid questions selected.");
+    return;
+  }
+
+  // Verify backend & Instagram setup before opening batch queue
+  await checkLocalServerStatus();
+  if (!igServerState.online) {
+    alert("Publishing backend not detected. Deploy to Vercel or start `python server.py` locally first.");
+    openIgSetupModal();
+    return;
+  }
+  if (!igServerState.igConfigured) {
+    alert("Please configure your Instagram credentials first.");
+    openIgSetupModal();
+    return;
+  }
+  if (igServerState.mode === "vercel") {
+    if (!igServerState.blobConfigured) {
+      alert("Enable a Vercel Blob Store in your Vercel project's Storage tab first (adds BLOB_READ_WRITE_TOKEN).");
+      return;
+    }
+    if (igServerState.passcodeRequired && !getStoredPasscode()) {
+      alert("Enter your Vercel publishing passcode once in IG Setup to unlock batch posting.");
+      openIgSetupModal();
+      return;
+    }
+  }
+
+  const rotateColors = Boolean(options.rotateColors);
+  const originalTheme = instaState.theme;
+  const originalCustomColor = instaState.customColor;
+  const presetList = typeof INSTA_THEMES !== "undefined" && INSTA_THEMES.length > 0
+    ? INSTA_THEMES
+    : [{ id: "indigo-dusk", label: "Indigo Dusk", gradient: "linear-gradient(135deg, #110c2c 0%, #4338ca 100%)" }];
+  const startPresetIdx = Math.max(0, presetList.findIndex((t) => t.id === originalTheme));
+
+  // Assign colour per question
+  const queueItems = questions.map((q, idx) => {
+    const themeId = rotateColors
+      ? presetList[(startPresetIdx + idx) % presetList.length].id
+      : originalTheme;
+    const customColor = themeId === "custom" ? originalCustomColor : null;
+    const gradient = typeof getThemeGradientCss === "function"
+      ? getThemeGradientCss(themeId, customColor)
+      : presetList[0].gradient;
+    const themeLabel = typeof getThemeLabel === "function"
+      ? getThemeLabel(themeId, customColor)
+      : themeId;
+    return {
+      q,
+      themeId,
+      customColor,
+      gradient,
+      themeLabel,
+      status: "queued", // queued | active | done | error | cancelled
+      detail: "Queued",
+      permalink: "",
+    };
+  });
+
+  // Show Batch Progress Modal
+  const modal = document.getElementById("batch-reel-modal");
+  const titleEl = document.getElementById("batch-reel-overall-title");
+  const countsEl = document.getElementById("batch-reel-overall-counts");
+  const progressBar = document.getElementById("batch-reel-overall-progress");
+  const stepEl = document.getElementById("batch-reel-current-step");
+  const listEl = document.getElementById("batch-reel-queue-list");
+  const cancelBtn = document.getElementById("batch-reel-cancel-btn");
+  const doneBtn = document.getElementById("batch-reel-done-btn");
+
+  const renderQueueList = () => {
+    if (!listEl) return;
+    listEl.innerHTML = "";
+    queueItems.forEach((item, idx) => {
+      const row = document.createElement("div");
+      row.className = `batch-reel-item${
+        item.status === "active" ? " is-active"
+        : item.status === "done" ? " is-done"
+        : item.status === "error" ? " is-error"
+        : ""
+      }`;
+
+      const snippet = (item.q.scenario || "").length > 78
+        ? item.q.scenario.slice(0, 78) + "…"
+        : (item.q.scenario || item.q.id);
+
+      let badgeHtml = `<span class="ig-pill ig-pill-muted">Queued</span>`;
+      if (item.status === "active") {
+        badgeHtml = `<span class="ig-pill ig-pill-warn"><i class="fa-solid fa-spinner fa-spin"></i> Posting</span>`;
+      } else if (item.status === "done") {
+        const linkPart = item.permalink
+          ? ` <a href="${item.permalink}" target="_blank" rel="noopener" class="ig-posted-link" title="View Reel on Instagram"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>`
+          : "";
+        badgeHtml = `<div style="display:flex;align-items:center;gap:6px;"><span class="ig-pill ig-pill-ok"><i class="fa-solid fa-check"></i> Posted</span>${linkPart}</div>`;
+      } else if (item.status === "error") {
+        badgeHtml = `<span class="ig-pill" style="background:rgba(239,68,68,0.14);border-color:rgba(239,68,68,0.45);color:#f87171;"><i class="fa-solid fa-xmark"></i> Failed</span>`;
+      } else if (item.status === "cancelled") {
+        badgeHtml = `<span class="ig-pill ig-pill-muted">Skipped</span>`;
+      }
+
+      row.innerHTML = `
+        <span class="batch-reel-color-dot" style="background: ${item.gradient};" title="${escapeHtml(item.themeLabel)}"></span>
+        <div class="batch-reel-item-main">
+          <div class="batch-reel-item-title">${idx + 1}. ${escapeHtml(item.q.id)} • ${escapeHtml(item.q.category || "")}</div>
+          <div class="batch-reel-item-sub">${escapeHtml(snippet)}</div>
+          ${item.status === "error" ? `<div class="batch-reel-item-sub" style="color:#f87171;">${escapeHtml(item.detail)}</div>` : ""}
+        </div>
+        <div>${badgeHtml}</div>
+      `;
+      listEl.appendChild(row);
+    });
+  };
+
+  if (cancelBtn) {
+    cancelBtn.style.display = "inline-flex";
+    cancelBtn.disabled = false;
+    cancelBtn.innerHTML = '<i class="fa-solid fa-stop"></i> Stop Batch';
+  }
+  if (doneBtn) doneBtn.style.display = "none";
+  if (progressBar) progressBar.style.width = "0%";
+  if (titleEl) titleEl.textContent = `Publishing ${queueItems.length} Reel${queueItems.length === 1 ? "" : "s"} to Instagram...`;
+  if (countsEl) countsEl.textContent = `0 / ${queueItems.length}`;
+  if (stepEl) stepEl.textContent = "Starting batch...";
+  renderQueueList();
+  if (modal) modal.style.display = "flex";
+
+  batchReelState.isRunning = true;
+  batchReelState.cancelRequested = false;
+
+  let succeeded = 0;
+  let failed = 0;
+  const total = queueItems.length;
+
+  try {
+    for (let i = 0; i < total; i++) {
+      const item = queueItems[i];
+      if (batchReelState.cancelRequested) {
+        item.status = "cancelled";
+        continue;
+      }
+
+      item.status = "active";
+      renderQueueList();
+      if (titleEl) {
+        titleEl.textContent = `Posting Reel ${i + 1} of ${total} (${item.q.id} • ${item.themeLabel})`;
+      }
+      if (countsEl) countsEl.textContent = `${succeeded} / ${total} posted`;
+
+      // Prepare question & colour state for rendering
+      instaState.activeQuestion = item.q;
+      videoState.activeQuestion = item.q;
+      instaState.theme = item.themeId;
+      if (item.customColor) instaState.customColor = item.customColor;
+      recalculateVideoTimeline();
+
+      let caption = typeof buildInstagramCaption === "function" ? buildInstagramCaption(item.q) : "";
+      if (caption.length > 2200) {
+        caption = caption.slice(0, 2197) + "...";
+      }
+
+      try {
+        const result = await publishPreparedReelToInstagram(
+          item.q,
+          caption,
+          Boolean(igServerState.shareToFeed),
+          (stepPct, htmlMsg) => {
+            const overallPct = Math.round(((i + stepPct / 100) / total) * 100);
+            if (progressBar) progressBar.style.width = `${overallPct}%`;
+            if (stepEl) stepEl.innerHTML = htmlMsg;
+          }
+        );
+
+        item.status = "done";
+        item.permalink = result.permalink || "";
+        succeeded++;
+
+        if (typeof markQuestionPublishedToIg === "function") {
+          markQuestionPublishedToIg(item.q.id, {
+            permalink: result.permalink || "",
+            mediaId: result.mediaId || "",
+          });
+        }
+        if (typeof options.onQuestionPublished === "function") {
+          options.onQuestionPublished(item.q.id);
+        }
+      } catch (err) {
+        console.error(`Batch publish failed for ${item.q.id}:`, err);
+        item.status = batchReelState.cancelRequested ? "cancelled" : "error";
+        item.detail = err?.message || "Unknown error";
+        if (!batchReelState.cancelRequested) failed++;
+      }
+
+      renderQueueList();
+      if (countsEl) countsEl.textContent = `${succeeded} / ${total} posted`;
+
+      // Brief polite pause between consecutive Instagram publishes
+      if (i < total - 1 && !batchReelState.cancelRequested) {
+        if (stepEl) {
+          stepEl.innerHTML = '<i class="fa-solid fa-clock"></i> Waiting 2s before next Reel...';
+        }
+        await new Promise((r) => setTimeout(r, 2000));
+      }
+    }
+  } finally {
+    // Restore original theme if auto-rotate modified it
+    instaState.theme = originalTheme;
+    instaState.customColor = originalCustomColor;
+    if (typeof syncAllThemeGridsUI === "function") syncAllThemeGridsUI();
+
+    batchReelState.isRunning = false;
+    if (cancelBtn) cancelBtn.style.display = "none";
+    if (doneBtn) doneBtn.style.display = "inline-flex";
+    if (progressBar) {
+      progressBar.style.width = batchReelState.cancelRequested
+        ? `${Math.round(((succeeded + failed) / total) * 100)}%`
+        : "100%";
+    }
+    if (titleEl) {
+      if (batchReelState.cancelRequested) {
+        titleEl.textContent = `Batch stopped: ${succeeded} posted, ${failed} failed`;
+      } else if (failed === 0) {
+        titleEl.textContent = `All ${succeeded} Reel${succeeded === 1 ? "" : "s"} published to Instagram!`;
+      } else {
+        titleEl.textContent = `Batch complete: ${succeeded} posted, ${failed} failed`;
+      }
+    }
+    if (countsEl) {
+      countsEl.textContent = `${succeeded} / ${total} posted`;
+      countsEl.classList.toggle("ig-pill-ok", succeeded > 0 && failed === 0);
+    }
+    if (stepEl) {
+      stepEl.innerHTML = failed > 0
+        ? '<span style="color: #f59e0b;"><i class="fa-solid fa-circle-info"></i> Failed questions remain selected in the Admin Panel so you can retry them.</span>'
+        : '<span style="color: #10b981;"><i class="fa-solid fa-circle-check"></i> All done! Published questions have been marked as Posted to IG.</span>';
+    }
   }
 }

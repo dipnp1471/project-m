@@ -489,6 +489,46 @@
               </div>
             </div>
           </div>
+          <div class="glass-panel admin-bulk-reel-bar" id="admin-bulk-reel-bar">
+            <div class="admin-bulk-top-row">
+              <div class="admin-bulk-selection-controls">
+                <label class="admin-select-all-label" title="Select or deselect all currently visible questions">
+                  <input type="checkbox" id="admin-select-all-visible" style="width: 17px; height: 17px; cursor: pointer; accent-color: var(--primary);">
+                  <span>Select Visible</span>
+                </label>
+                <button type="button" id="admin-select-unposted-btn" class="btn btn-secondary btn-sm" style="padding: 5px 10px; font-size: 0.78rem;" title="Select all visible questions not yet posted to Instagram">
+                  <i class="fa-regular fa-circle-check"></i> Select Unposted
+                </button>
+                <button type="button" id="admin-clear-selection-btn" class="btn btn-secondary btn-sm" style="padding: 5px 10px; font-size: 0.78rem; display: none;" title="Clear all selected questions">
+                  <i class="fa-solid fa-xmark"></i> Clear
+                </button>
+                <span id="admin-selected-count-pill" class="ig-pill ig-pill-muted" style="font-size: 0.78rem;">0 selected</span>
+              </div>
+
+              <div class="admin-bulk-actions">
+                <button type="button" id="admin-bulk-post-reels-btn" class="btn btn-ig-publish" disabled style="padding: 9px 18px; font-size: 0.88rem; font-weight: 700;">
+                  <i class="fa-solid fa-paper-plane"></i> Post Selected Reels (<span id="admin-bulk-post-count">0</span>)
+                </button>
+              </div>
+            </div>
+
+            <div class="admin-bulk-color-row">
+              <div class="admin-bulk-color-header">
+                <span style="font-size: 0.82rem; font-weight: 700; color: var(--text-primary); display: inline-flex; align-items: center; gap: 6px;">
+                  <i class="fa-solid fa-palette" style="color: var(--primary);"></i> Reel Colour:
+                  <span id="admin-reel-color-label" style="color: var(--primary); font-weight: 600;">Indigo Dusk</span>
+                </span>
+                <label class="admin-rotate-colors-toggle" title="Automatically cycle through preset colours for each Reel in the batch">
+                  <input type="checkbox" id="admin-rotate-colors-checkbox" style="width: 15px; height: 15px; cursor: pointer; accent-color: var(--primary);">
+                  <span>Auto-rotate colours across batch</span>
+                </label>
+              </div>
+              <div class="theme-grid admin-theme-grid" id="admin-reel-theme-grid">
+                <!-- Theme swatches + custom colour picker populated dynamically -->
+              </div>
+            </div>
+          </div>
+
           <div id="admin-questions-list-container" style="display: flex; flex-direction: column; gap: 16px;">
             <!-- Loaded Dynamically -->
           </div>
@@ -1043,6 +1083,44 @@
             </div>
           </div>
         </div> <!-- End Tab Pane 2: video-tab-pane -->
+      </div>
+    </div>
+
+    <!-- Modal: Batch Reel Publishing Progress -->
+    <div id="batch-reel-modal" class="modal-overlay" style="z-index: 2150;">
+      <div class="modal-content batch-reel-modal-content">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
+          <h2 style="margin: 0; font-size: 1.25rem; display: flex; align-items: center; gap: 10px;">
+            <i class="fa-brands fa-instagram" style="color: #ec4899;"></i> Batch Reel Publisher
+          </h2>
+          <button type="button" id="close-batch-reel-modal" class="close-modal-btn" title="Close">&times;</button>
+        </div>
+
+        <div id="batch-reel-summary-bar" class="batch-reel-summary-bar">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <strong id="batch-reel-overall-title" style="font-size: 0.95rem;">Preparing batch...</strong>
+            <span id="batch-reel-overall-counts" class="ig-pill ig-pill-muted">0 / 0</span>
+          </div>
+          <div style="width: 100%; background: rgba(255,255,255,0.1); border-radius: 8px; overflow: hidden; height: 10px;">
+            <div id="batch-reel-overall-progress" style="width: 0%; height: 100%; background: linear-gradient(90deg, #ec4899, #8b5cf6, #10b981); transition: width 0.25s ease;"></div>
+          </div>
+          <div id="batch-reel-current-step" style="font-size: 0.82rem; color: var(--text-secondary);">
+            Initializing...
+          </div>
+        </div>
+
+        <div id="batch-reel-queue-list" class="batch-reel-queue-list">
+          <!-- Dynamically populated queue items -->
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; padding-top: 8px; border-top: 1px solid var(--border-color);">
+          <button type="button" id="batch-reel-cancel-btn" class="btn btn-secondary btn-danger">
+            <i class="fa-solid fa-stop"></i> Stop Batch
+          </button>
+          <button type="button" id="batch-reel-done-btn" class="btn" style="display: none;">
+            <i class="fa-solid fa-check"></i> Done
+          </button>
+        </div>
       </div>
     </div>
 

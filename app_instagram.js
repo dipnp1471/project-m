@@ -9,6 +9,7 @@ const instaState = {
   activeQuestion: null,
   activeSlideIndex: 0, // 0, 1, 2
   theme: "indigo-dusk",
+  customColor: "#0ea5e9",
   font: "Outfit",
   handle: "@medqstudios",
   websiteUrl: "www.medqstudios.com",
@@ -53,6 +54,156 @@ const FONT_MAP = {
   "Mono": "'Roboto Mono', monospace",
 };
 
+// Custom Colour Helpers (converts any hex colour into a rich 4-stop dark-to-vibrant gradient)
+function hexToHsl(hex) {
+  let clean = String(hex || "#0ea5e9").replace("#", "").trim();
+  if (clean.length === 3) {
+    clean = clean.split("").map(c => c + c).join("");
+  }
+  if (!/^[0-9a-fA-F]{6}$/.test(clean)) clean = "0ea5e9";
+  const r = parseInt(clean.slice(0, 2), 16) / 255;
+  const g = parseInt(clean.slice(2, 4), 16) / 255;
+  const b = parseInt(clean.slice(4, 6), 16) / 255;
+
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  let h = 0;
+  let s = 0;
+  const l = (max + min) / 2;
+
+  if (max !== min) {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    switch (max) {
+      case r: h = ((g - b) / d + (g < b ? 6 : 0)) / 6; break;
+      case g: h = ((b - r) / d + 2) / 6; break;
+      case b: h = ((r - g) / d + 4) / 6; break;
+    }
+  }
+  return {
+    h: Math.round(h * 360),
+    s: Math.round(s * 100),
+    l: Math.round(l * 100),
+  };
+}
+
+function buildCustomColorStops(hex) {
+  const { h, s, l } = hexToHsl(hex);
+  const s0 = Math.min(s, 75);
+  const s1 = Math.min(s, 78);
+  const s2 = Math.min(s, 82);
+  const s3 = Math.min(s, 88);
+
+  const l0 = Math.round(Math.max(6, Math.min(l * 0.22, 14)));
+  const l1 = Math.round(Math.max(11, Math.min(l * 0.36, 22)));
+  const l2 = Math.round(Math.max(18, Math.min(l * 0.52, 34)));
+  const l3 = Math.round(Math.max(24, Math.min(l * 0.68, 46)));
+
+  return [
+    `hsl(${h}, ${s0}%, ${l0}%)`,
+    `hsl(${h}, ${s1}%, ${l1}%)`,
+    `hsl(${h}, ${s2}%, ${l2}%)`,
+    `hsl(${h}, ${s3}%, ${l3}%)`,
+  ];
+}
+
+function getThemeGradientCss(themeId, customColor = null) {
+  if (themeId === "custom") {
+    const [c0, c1, c2, c3] = buildCustomColorStops(customColor || instaState.customColor);
+    return `linear-gradient(135deg, ${c0} 0%, ${c1} 40%, ${c2} 80%, ${c3} 100%)`;
+  }
+  const found = INSTA_THEMES.find(t => t.id === themeId) || INSTA_THEMES[0];
+  return found.gradient;
+}
+
+function getThemeLabel(themeId, customColor = null) {
+  if (themeId === "custom") {
+    return `Custom (${(customColor || instaState.customColor || "#0ea5e9").toUpperCase()})`;
+  }
+  const found = INSTA_THEMES.find(t => t.id === themeId);
+  return found ? found.label : "Indigo Dusk";
+}
+
+function syncAllThemeGridsUI() {
+  const grids = ["insta-theme-grid", "video-theme-grid", "admin-reel-theme-grid"];
+  grids.forEach(gridId => {
+    const grid = document.getElementById(gridId);
+    if (!grid) return;
+    grid.querySelectorAll(".theme-swatch").forEach(swatch => {
+      const isCustom = swatch.dataset.themeId === "custom";
+      if (isCustom) {
+        swatch.style.background = getThemeGradientCss("custom", instaState.customColor);
+        const input = swatch.querySelector('input[type="color"]');
+        if (input && input.value.toLowerCase() !== (instaState.customColor || "#0ea5e9").toLowerCase()) {
+          input.value = instaState.customColor || "#0ea5e9";
+        }
+      }
+      swatch.classList.toggle("active", swatch.dataset.themeId === instaState.theme);
+    });
+  });
+
+  const adminColorLabel = document.getElementById("admin-reel-color-label");
+  if (adminColorLabel) {
+    adminColorLabel.textContent = getThemeLabel(instaState.theme, instaState.customColor);
+  }
+}
+
+function setActiveReelTheme(themeId, customColor = null) {
+  instaState.theme = themeId || "indigo-dusk";
+  if (customColor) {
+    instaState.customColor = customColor;
+  }
+  syncAllThemeGridsUI();
+  if (typeof rebuildAllSlides === "function") rebuildAllSlides();
+  if (typeof saveVideoPreferences === "function") saveVideoPreferences();
+  if (typeof renderVideoFrameAt === "function" && typeof videoState !== "undefined") {
+    renderVideoFrameAt(videoState.currentTime || 0);
+  }
+}
+
+function renderThemeSwatchesInto(gridEl, opts = {}) {
+  if (!gridEl) return;
+  gridEl.innerHTML = "";
+
+  INSTA_THEMES.forEach(theme => {
+    const swatch = document.createElement("button");
+    swatch.type = "button";
+    swatch.className = `theme-swatch${theme.id === instaState.theme ? " active" : ""}`;
+    swatch.style.background = theme.gradient;
+    swatch.title = theme.label;
+    swatch.setAttribute("aria-label", theme.label);
+    swatch.dataset.themeId = theme.id;
+    swatch.addEventListener("click", () => {
+      setActiveReelTheme(theme.id);
+      if (typeof opts.onSelect === "function") opts.onSelect(theme.id, null);
+    });
+    gridEl.appendChild(swatch);
+  });
+
+  // Custom Colour Picker Swatch
+  const customWrap = document.createElement("label");
+  customWrap.className = `theme-swatch theme-swatch-custom${instaState.theme === "custom" ? " active" : ""}`;
+  customWrap.style.background = getThemeGradientCss("custom", instaState.customColor);
+  customWrap.title = "Pick Custom Colour";
+  customWrap.dataset.themeId = "custom";
+  customWrap.innerHTML = `
+    <span class="theme-swatch-custom-icon" aria-hidden="true"><i class="fa-solid fa-palette"></i></span>
+    <input type="color" class="theme-custom-color-input" value="${instaState.customColor || "#0ea5e9"}" aria-label="Pick Custom Reel Colour">
+  `;
+  const colorInput = customWrap.querySelector(".theme-custom-color-input");
+  colorInput.addEventListener("input", (e) => {
+    setActiveReelTheme("custom", e.target.value);
+    if (typeof opts.onSelect === "function") opts.onSelect("custom", e.target.value);
+  });
+  colorInput.addEventListener("click", () => {
+    if (instaState.theme !== "custom") {
+      setActiveReelTheme("custom", colorInput.value);
+      if (typeof opts.onSelect === "function") opts.onSelect("custom", colorInput.value);
+    }
+  });
+  gridEl.appendChild(customWrap);
+}
+
 // --- Initialization ---
 document.addEventListener("DOMContentLoaded", () => {
   initThemeGrid();
@@ -62,21 +213,7 @@ document.addEventListener("DOMContentLoaded", () => {
 function initThemeGrid() {
   const grid = document.getElementById("insta-theme-grid");
   if (!grid) return;
-
-  INSTA_THEMES.forEach(theme => {
-    const swatch = document.createElement("div");
-    swatch.className = `theme-swatch${theme.id === instaState.theme ? " active" : ""}`;
-    swatch.style.background = theme.gradient;
-    swatch.title = theme.label;
-    swatch.dataset.themeId = theme.id;
-    swatch.addEventListener("click", () => {
-      grid.querySelectorAll(".theme-swatch").forEach(s => s.classList.remove("active"));
-      swatch.classList.add("active");
-      instaState.theme = theme.id;
-      rebuildAllSlides();
-    });
-    grid.appendChild(swatch);
-  });
+  renderThemeSwatchesInto(grid);
 }
 
 function initInstaEventListeners() {
@@ -506,6 +643,9 @@ function buildSlideHTML(q, slideNumber) {
   slide.className = `instagram-slide ${themeClass} ${fontClass} ${ratioClass}`;
   slide.id = `insta-export-slide-${slideNumber}`;
   slide.style.fontFamily = fontFamily;
+  if (instaState.theme === "custom") {
+    slide.style.background = getThemeGradientCss("custom", instaState.customColor);
+  }
 
   // Format question type label
   const typeLabel = q.type === "sba" ? "SBA" :
