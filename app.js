@@ -1891,13 +1891,108 @@ function refreshAllPublishedUI(questionId = null) {
 
 // --- ADMIN BULK REEL SELECTION & COLOUR CONTROLS ---
 const adminSelectedQuestionIds = new Set();
+const adminQuestionColorMap = {}; // questionId -> { themeId, customColor }
 let adminVisibleQuestionIds = [];
 let adminBulkControlsInitialized = false;
+
+function getAdminQuestionColor(questionId) {
+  if (adminQuestionColorMap[questionId]) {
+    return adminQuestionColorMap[questionId];
+  }
+  return {
+    themeId: typeof instaState !== "undefined" ? instaState.theme : "indigo-dusk",
+    customColor: typeof instaState !== "undefined" ? instaState.customColor : "#0ea5e9",
+  };
+}
+
+function buildMiniColorPickerRow(currentThemeId, currentCustomColor, onPick, labelPrefix = "Reel colour:") {
+  const row = document.createElement("div");
+  row.className = "admin-card-color-row";
+
+  const labelEl = document.createElement("span");
+  labelEl.className = "mini-theme-color-label";
+  const themeName = typeof getThemeLabel === "function"
+    ? getThemeLabel(currentThemeId, currentCustomColor)
+    : currentThemeId;
+  labelEl.innerHTML = `<i class="fa-solid fa-palette" style="color: var(--primary); margin-right: 4px;"></i>${labelPrefix} <strong class="mini-color-name" style="color: var(--text-primary);">${themeName}</strong>`;
+
+  const swatchesWrap = document.createElement("div");
+  swatchesWrap.className = "mini-theme-swatches";
+
+  const themes = typeof INSTA_THEMES !== "undefined" ? INSTA_THEMES : [];
+  const updateActiveUI = (nextThemeId, nextCustomColor) => {
+    swatchesWrap.querySelectorAll(".mini-theme-swatch").forEach(el => {
+      const isCustom = el.dataset.themeId === "custom";
+      if (isCustom && nextCustomColor) {
+        el.style.background = typeof getThemeGradientCss === "function"
+          ? getThemeGradientCss("custom", nextCustomColor)
+          : nextCustomColor;
+      }
+      el.classList.toggle("active", el.dataset.themeId === nextThemeId);
+    });
+    const nameSpan = labelEl.querySelector(".mini-color-name");
+    if (nameSpan && typeof getThemeLabel === "function") {
+      nameSpan.textContent = getThemeLabel(nextThemeId, nextCustomColor);
+    }
+  };
+
+  themes.forEach(theme => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `mini-theme-swatch${theme.id === currentThemeId ? " active" : ""}`;
+    btn.style.background = theme.gradient;
+    btn.title = theme.label;
+    btn.setAttribute("aria-label", theme.label);
+    btn.dataset.themeId = theme.id;
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      updateActiveUI(theme.id, currentCustomColor);
+      onPick(theme.id, null);
+    });
+    swatchesWrap.appendChild(btn);
+  });
+
+  const customHex = currentCustomColor || (typeof instaState !== "undefined" ? instaState.customColor : "#0ea5e9");
+  const customWrap = document.createElement("label");
+  customWrap.className = `mini-theme-swatch mini-theme-swatch-custom${currentThemeId === "custom" ? " active" : ""}`;
+  customWrap.style.background = typeof getThemeGradientCss === "function"
+    ? getThemeGradientCss("custom", customHex)
+    : customHex;
+  customWrap.title = "Pick Custom Colour";
+  customWrap.dataset.themeId = "custom";
+  customWrap.innerHTML = `
+    <i class="fa-solid fa-eyedropper" aria-hidden="true"></i>
+    <input type="color" class="theme-custom-color-input" value="${customHex}" aria-label="Pick custom colour for this post">
+  `;
+  const colorInput = customWrap.querySelector(".theme-custom-color-input");
+  colorInput.addEventListener("input", (e) => {
+    e.stopPropagation();
+    updateActiveUI("custom", e.target.value);
+    onPick("custom", e.target.value);
+  });
+  colorInput.addEventListener("click", (e) => {
+    e.stopPropagation();
+    updateActiveUI("custom", colorInput.value);
+    onPick("custom", colorInput.value);
+  });
+  swatchesWrap.appendChild(customWrap);
+
+  row.appendChild(swatchesWrap);
+  row.appendChild(labelEl);
+  return row;
+}
 
 function initAdminBulkReelControls() {
   const themeGrid = document.getElementById("admin-reel-theme-grid");
   if (themeGrid && typeof renderThemeSwatchesInto === "function" && themeGrid.children.length === 0) {
-    renderThemeSwatchesInto(themeGrid);
+    renderThemeSwatchesInto(themeGrid, {
+      onSelect: () => {
+        // Re-render cards so selected cards without manual overrides reflect the new default colour
+        if (adminSelectedQuestionIds.size > 0) {
+          renderAdminManageQuestionsList();
+        }
+      },
+    });
   }
   if (typeof syncAllThemeGridsUI === "function") {
     syncAllThemeGridsUI();
@@ -1955,8 +2050,13 @@ function initAdminBulkReelControls() {
       if (typeof publishBatchReelsToInstagram === "function") {
         publishBatchReelsToInstagram(selectedIds, {
           rotateColors,
+          questionColors: adminQuestionColorMap,
+          onQuestionColorChange: (qId, themeId, customColor) => {
+            adminQuestionColorMap[qId] = { themeId, customColor: customColor || null };
+          },
           onQuestionPublished: (qId) => {
             adminSelectedQuestionIds.delete(qId);
+            delete adminQuestionColorMap[qId];
             updateAdminBulkSelectionUI();
           },
         });
@@ -2097,13 +2197,28 @@ function renderAdminManageQuestionsList() {
     checkbox.addEventListener("change", () => {
       if (checkbox.checked) {
         adminSelectedQuestionIds.add(q.id);
-        card.classList.add("is-selected");
       } else {
         adminSelectedQuestionIds.delete(q.id);
-        card.classList.remove("is-selected");
       }
-      updateAdminBulkSelectionUI();
+      renderAdminManageQuestionsList();
     });
+
+    if (isSelected) {
+      const qColor = getAdminQuestionColor(q.id);
+      const colorPickerRow = buildMiniColorPickerRow(
+        qColor.themeId,
+        qColor.customColor,
+        (themeId, customColor) => {
+          adminQuestionColorMap[q.id] = {
+            themeId,
+            customColor: customColor || (themeId === "custom" ? (instaState.customColor || "#0ea5e9") : null),
+          };
+        },
+        "Post colour:"
+      );
+      card.appendChild(colorPickerRow);
+    }
+
     card.querySelector(".ig-posted-toggle").addEventListener("click", () => toggleQuestionPublishedToIg(q.id));
     card.querySelector(".admin-post-reel-btn").addEventListener("click", () => openInstagramModal(q.id, { tab: "video", autoPublish: true }));
     card.querySelector(".admin-share-btn").addEventListener("click", () => openInstagramModal(q.id, { tab: "video" }));

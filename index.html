@@ -1098,13 +1098,24 @@
 
         <div id="batch-reel-summary-bar" class="batch-reel-summary-bar">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
-            <strong id="batch-reel-overall-title" style="font-size: 0.95rem;">Preparing batch...</strong>
+            <strong id="batch-reel-overall-title" style="font-size: 0.95rem;">Choose Reel Colour for Each Post</strong>
             <span id="batch-reel-overall-counts" class="ig-pill ig-pill-muted">0 / 0</span>
           </div>
-          <div style="width: 100%; background: rgba(255,255,255,0.1); border-radius: 8px; overflow: hidden; height: 10px;">
+          <div id="batch-reel-review-tools" class="batch-reel-review-tools">
+            <span style="font-size: 0.78rem; color: var(--text-secondary);">Pick a preset or custom colour for each post below before starting.</span>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" id="batch-reel-apply-default-btn" class="btn btn-secondary btn-sm" style="padding: 4px 10px; font-size: 0.75rem;">
+                <i class="fa-solid fa-fill-drip"></i> Same Colour for All
+              </button>
+              <button type="button" id="batch-reel-rotate-all-btn" class="btn btn-secondary btn-sm" style="padding: 4px 10px; font-size: 0.75rem;">
+                <i class="fa-solid fa-shuffle"></i> Auto-Rotate Colours
+              </button>
+            </div>
+          </div>
+          <div id="batch-reel-progress-track" style="display: none; width: 100%; background: rgba(255,255,255,0.1); border-radius: 8px; overflow: hidden; height: 10px;">
             <div id="batch-reel-overall-progress" style="width: 0%; height: 100%; background: linear-gradient(90deg, #ec4899, #8b5cf6, #10b981); transition: width 0.25s ease;"></div>
           </div>
-          <div id="batch-reel-current-step" style="font-size: 0.82rem; color: var(--text-secondary);">
+          <div id="batch-reel-current-step" style="display: none; font-size: 0.82rem; color: var(--text-secondary);">
             Initializing...
           </div>
         </div>
@@ -1113,8 +1124,14 @@
           <!-- Dynamically populated queue items -->
         </div>
 
-        <div style="display: flex; justify-content: flex-end; gap: 10px; padding-top: 8px; border-top: 1px solid var(--border-color);">
-          <button type="button" id="batch-reel-cancel-btn" class="btn btn-secondary btn-danger">
+        <div style="display: flex; justify-content: flex-end; gap: 10px; padding-top: 8px; border-top: 1px solid var(--border-color); flex-wrap: wrap;">
+          <button type="button" id="batch-reel-close-review-btn" class="btn btn-secondary">
+            Cancel
+          </button>
+          <button type="button" id="batch-reel-start-btn" class="btn btn-ig-publish" style="font-weight: 700;">
+            <i class="fa-solid fa-paper-plane"></i> Start Publishing (<span id="batch-reel-start-count">0</span>)
+          </button>
+          <button type="button" id="batch-reel-cancel-btn" class="btn btn-secondary btn-danger" style="display: none;">
             <i class="fa-solid fa-stop"></i> Stop Batch
           </button>
           <button type="button" id="batch-reel-done-btn" class="btn" style="display: none;">
