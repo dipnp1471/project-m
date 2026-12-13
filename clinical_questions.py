@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
 High-Yield Clinical Problem Solving Questions (MSRA / UKMLA / AKT Format)
-48 concise, satisfying clinical questions (4 per domain across 12 clinical domains)
-featuring iconic diagnostic signs and classic clinical reasoning pearls.
+48 concise, challenging clinical vignettes (4 per domain across 12 clinical domains)
+featuring classic diagnostic signs and clinical reasoning pearls.
 """
 
 CLINICAL_QUESTIONS = [
@@ -12,58 +12,58 @@ CLINICAL_QUESTIONS = [
     {
         "type": "sba",
         "category": "Cardiovascular",
-        "scenario": "A 24-year-old man with episodic palpitations has a resting ECG showing a short PR interval (<120 ms) and a slurred upstroke of the QRS complex (delta wave). What is the underlying anatomical cause?",
+        "scenario": "A 19-year-old athlete collapses during a football match. Examination reveals a harsh ejection systolic murmur at the left lower sternal edge that becomes louder on standing or performing a Valsalva manoeuvre and quieter on squatting. What is the diagnosis?",
         "options": [
-            "Accessory pathway (Bundle of Kent)",
-            "Right bundle branch block",
-            "Sinoatrial node fibrosis",
-            "Mitral valve prolapse",
-            "Left ventricular apical aneurysm"
-        ],
-        "correct_answer": "Accessory pathway (Bundle of Kent)",
-        "explanation": "A short PR interval paired with a delta wave is the unmistakable ECG signature of Wolff-Parkinson-White (WPW) syndrome. Pre-excitation of the ventricles occurs via an abnormal congenital accessory conduction tract—the Bundle of Kent—bypassing the normal AV nodal delay."
-    },
-    {
-        "type": "sba",
-        "category": "Cardiovascular",
-        "scenario": "A 68-year-old man presents with sudden palpitations. His ECG shows a regular narrow-complex tachycardia at exactly 150 bpm with a continuous 'sawtooth' baseline in leads II, III, and aVF. What is the rhythm?",
-        "options": [
-            "Atrial flutter with 2:1 AV block",
-            "Atrial fibrillation",
-            "Ventricular tachycardia",
-            "Complete (third-degree) heart block",
-            "Sinus tachycardia"
-        ],
-        "correct_answer": "Atrial flutter with 2:1 AV block",
-        "explanation": "A 'sawtooth' baseline of flutter waves at ~300 bpm in the inferior leads with a regular ventricular rate of 150 bpm points straight to atrial flutter with 2:1 AV conduction. Always suspect atrial flutter whenever you see a regular narrow-complex tachycardia sitting right at 150 bpm."
-    },
-    {
-        "type": "sba",
-        "category": "Cardiovascular",
-        "scenario": "A 45-year-old woman presents with acute dyspnoea, BP 84/50 mmHg, distended neck veins, and muffled heart sounds. Her ECG shows sinus tachycardia with beat-to-beat alternating QRS amplitude (electrical alternans). What is the definitive immediate treatment?",
-        "options": [
-            "Urgent pericardiocentesis",
-            "Intravenous furosemide",
-            "Synchronised DC cardioversion",
-            "Intravenous amiodarone",
-            "High-dose oral ibuprofen"
-        ],
-        "correct_answer": "Urgent pericardiocentesis",
-        "explanation": "Hypotension, raised JVP, and muffled heart sounds form Beck's triad, and electrical alternans occurs as the heart swings rhythmically inside a fluid-filled pericardial sac. Together they confirm acute cardiac tamponade, requiring urgent echo-guided pericardiocentesis."
-    },
-    {
-        "type": "sba",
-        "category": "Cardiovascular",
-        "scenario": "A 56-year-old man has a wide pulse pressure (164/52 mmHg), a collapsing 'water-hammer' pulse, visible nail-bed capillary pulsations (Quincke's sign), and an early diastolic murmur loudest at the left sternal edge when leaning forward. What is the diagnosis?",
-        "options": [
-            "Aortic regurgitation",
-            "Aortic stenosis",
-            "Mitral stenosis",
+            "Hypertrophic cardiomyopathy",
+            "Valvular aortic stenosis",
+            "Atrial septal defect",
             "Mitral regurgitation",
-            "Tricuspid regurgitation"
+            "Pulmonary stenosis"
         ],
-        "correct_answer": "Aortic regurgitation",
-        "explanation": "Rapid diastolic run-off of blood back into the left ventricle creates a wide pulse pressure and classic hyperdynamic signs—collapsing pulse (Corrigan's), nail-bed pulsations (Quincke's), and head bobbing (de Musset's)—alongside an early diastolic decrescendo murmur."
+        "correct_answer": "Hypertrophic cardiomyopathy",
+        "explanation": "Unlike fixed valvular aortic stenosis—which softens when preload drops—the dynamic left ventricular outflow tract murmur of hypertrophic cardiomyopathy gets louder on standing or Valsalva (reduced venous return narrows the outflow tract) and quieter on squatting (increased venous return and afterload widen it)."
+    },
+    {
+        "type": "sba",
+        "category": "Cardiovascular",
+        "scenario": "A 32-year-old man collapses at home during a febrile viral illness. His ECG shows sinus rhythm with coved ST-segment elevation (>=2 mm) followed by inverted T waves in leads V1 and V2. Structural echo is normal. What is the definitive treatment to prevent sudden death?",
+        "options": [
+            "Implantable cardioverter-defibrillator (ICD)",
+            "Long-term oral amiodarone",
+            "Regular high-dose bisoprolol alone",
+            "Dual-chamber permanent pacemaker",
+            "Coronary artery bypass grafting"
+        ],
+        "correct_answer": "Implantable cardioverter-defibrillator (ICD)",
+        "explanation": "Syncope during fever paired with a type 1 coved ST-elevation pattern in V1–V2 is the hallmark ECG signature of Brugada syndrome (typically an SCN5A sodium channelopathy). Fever unmasks ventricular arrhythmias, and in symptomatic patients an ICD is the only proven intervention to prevent sudden cardiac death."
+    },
+    {
+        "type": "sba",
+        "category": "Cardiovascular",
+        "scenario": "A 52-year-old woman with childhood rheumatic fever has malar flush, an opening snap, and a mid-diastolic rumbling murmur loudest at the apex. She has just developed persistent atrial fibrillation (CHA2DS2-VASc 2). Which oral anticoagulant must be used?",
+        "options": [
+            "Warfarin",
+            "Apixaban",
+            "Rivaroxaban",
+            "Edoxaban",
+            "Dabigatran"
+        ],
+        "correct_answer": "Warfarin",
+        "explanation": "Malar flush, an opening snap, and an apical mid-diastolic murmur indicate moderate-to-severe mitral stenosis. Although DOACs are first-line for non-valvular AF, they are contraindicated in mechanical heart valves and moderate-to-severe rheumatic mitral stenosis—warfarin (vitamin K antagonist) is mandatory."
+    },
+    {
+        "type": "sba",
+        "category": "Cardiovascular",
+        "scenario": "A 77-year-old man presents after two brief dizzy spells. His resting ECG shows a constant PR interval of 180 ms across conducted beats, with intermittent dropped QRS complexes in a 3:2 pattern and no preceding PR prolongation. What is the definitive management?",
+        "options": [
+            "Permanent pacemaker insertion",
+            "Oral atropine three times daily",
+            "Reassurance and annual ECG surveillance",
+            "Start low-dose bisoprolol for rate stability",
+            "Electrical DC cardioversion"
+        ],
+        "correct_answer": "Permanent pacemaker insertion",
+        "explanation": "Fixed PR intervals followed by sudden dropped QRS complexes define Mobitz type II second-degree AV block. Because the block lies infranodally in the His-Purkinje system, it carries a high risk of unpredictable progression to complete heart block and ventricular standstill—warranting permanent pacemaker insertion even if asymptomatic."
     },
 
     # =========================================================================
@@ -72,58 +72,58 @@ CLINICAL_QUESTIONS = [
     {
         "type": "sba",
         "category": "Dermatology / Ophthalmology / ENT",
-        "scenario": "A 71-year-old man with atrial fibrillation suffers sudden, painless, complete loss of vision in his right eye. Fundoscopy shows a pale, oedematous retina with a striking 'cherry-red spot' at the macula. What is the diagnosis?",
+        "scenario": "A 48-year-old man presents with painful oral mucosal erosions and flaccid, fragile blisters over his chest that rupture easily to leave raw crusted areas. Gentle lateral rubbing shears off the top layer of intact skin (positive Nikolsky's sign). What is the diagnosis?",
         "options": [
-            "Central retinal artery occlusion",
-            "Central retinal vein occlusion",
-            "Retinal detachment",
-            "Acute angle-closure glaucoma",
-            "Anterior ischaemic optic neuropathy"
+            "Pemphigus vulgaris",
+            "Bullous pemphigoid",
+            "Dermatitis herpetiformis",
+            "Erythema multiforme",
+            "Staphylococcal impetigo"
         ],
-        "correct_answer": "Central retinal artery occlusion",
-        "explanation": "Sudden painless monocular blindness with a pale ischaemic retina and a cherry-red spot at the macula confirms central retinal artery occlusion (CRAO). The macula stays red because the thin fovea reveals the intact underlying choroidal blood supply."
+        "correct_answer": "Pemphigus vulgaris",
+        "explanation": "Intraepidermal IgG autoantibodies against desmoglein-3 (and -1) break down desmosomes, causing flaccid blisters, prominent oral erosions, and a positive Nikolsky's sign. By contrast, bullous pemphigoid targets the deeper dermo-epidermal junction, forming tense blisters with spared mucosae and a negative Nikolsky's sign."
     },
     {
         "type": "sba",
         "category": "Dermatology / Ophthalmology / ENT",
-        "scenario": "A 58-year-old man presents with severe right ear pain, vertigo, complete right-sided facial droop (including the forehead), and clustered painful vesicles inside the right external auditory canal and pinna. What is the diagnosis?",
+        "scenario": "A 61-year-old woman experiences intense 20-second episodes of spinning vertigo whenever she rolls over in bed or looks up, with no hearing loss or tinnitus. A Dix-Hallpike manoeuvre triggers delayed torsional up-beating nystagmus. What is the first-line treatment?",
         "options": [
-            "Ramsay Hunt syndrome",
-            "Bell's palsy",
-            "Malignant otitis externa",
-            "Acute mastoiditis",
-            "Vestibular neuritis"
+            "Epley manoeuvre (canalith repositioning)",
+            "Long-term oral betahistine",
+            "High-dose oral prednisolone",
+            "Intravenous aciclovir",
+            "Intratympanic gentamicin"
         ],
-        "correct_answer": "Ramsay Hunt syndrome",
-        "explanation": "Lower motor neuron facial paralysis accompanied by painful vesicles in the ear canal or pinna is the classic presentation of Ramsay Hunt syndrome (herpes zoster oticus), caused by varicella-zoster virus reactivation in the geniculate ganglion. Early oral aciclovir and prednisolone improve recovery."
+        "correct_answer": "Epley manoeuvre (canalith repositioning)",
+        "explanation": "Brief positional vertigo (<1 minute) without auditory symptoms and fatigable torsional nystagmus on Dix-Hallpike testing confirms benign paroxysmal positional vertigo (BPPV) from displaced semicircular canal otoliths. The Epley canalith repositioning manoeuvre is curative in most patients; vestibular sedatives only mask symptoms."
     },
     {
         "type": "sba",
         "category": "Dermatology / Ophthalmology / ENT",
-        "scenario": "A 54-year-old woman presents with progressive difficulty climbing stairs, a violaceous 'heliotrope' rash around her eyelids, and flat purple-red scaly papules over the backs of her knuckles (Gottron's papules). What is the diagnosis?",
+        "scenario": "A 43-year-old woman presents with intensely itchy, flat-topped, purple polygonal papules across the flexor surfaces of both wrists. Fine lacy white lines (Wickham's striae) cover the papules, alongside painless white streaks inside her cheeks. What is the diagnosis?",
         "options": [
-            "Dermatomyositis",
-            "Systemic lupus erythematosus",
-            "Polymyositis",
-            "Systemic sclerosis",
-            "Psoriatic arthritis"
-        ],
-        "correct_answer": "Dermatomyositis",
-        "explanation": "Proximal muscle weakness combined with a purple periorbital heliotrope rash and Gottron's papules over the MCP and PIP joints is the signature presentation of dermatomyositis. Crucially, newly diagnosed adults must be screened for an underlying occult malignancy."
-    },
-    {
-        "type": "sba",
-        "category": "Dermatology / Ophthalmology / ENT",
-        "scenario": "A healthy 21-year-old woman develops a single 4 cm oval pink scaly plaque on her upper back ('herald patch'). Ten days later, smaller oval scaly plaques erupt across her trunk in a 'Christmas tree' distribution. What is the diagnosis?",
-        "options": [
-            "Pityriasis rosea",
+            "Lichen planus",
             "Guttate psoriasis",
-            "Tinea corporis",
-            "Secondary syphilis",
-            "Lichen planus"
+            "Scabies",
+            "Pityriasis versicolor",
+            "Discoid eczema"
         ],
-        "correct_answer": "Pityriasis rosea",
-        "explanation": "A solitary 'herald patch' with a fine collarette of scale followed 1–2 weeks later by a symmetrical 'Christmas tree' eruption along Langer's cleavage lines on the back confirms pityriasis rosea. It is benign and self-limiting, resolving within 6–8 weeks."
+        "correct_answer": "Lichen planus",
+        "explanation": "Remember the '4 Ps' of lichen planus: Purple, Pruritic, Polygonal, Planar (flat-topped) papules—typically on the flexor wrists and ankles—adorned with fine white Wickham's striae and lacy oral mucosal streaks. Potent topical corticosteroids relieve itching while lesions settle."
+    },
+    {
+        "type": "sba",
+        "category": "Dermatology / Ophthalmology / ENT",
+        "scenario": "A 33-year-old man with chronic inflammatory lower back pain develops an acutely painful, red right eye with photophobia and blurred vision. Examination reveals circumcorneal ciliary flush and a small, irregular pupil that reacts sluggishly. What is the standard topical treatment?",
+        "options": [
+            "Topical corticosteroids and a cycloplegic (e.g. cyclopentolate)",
+            "Topical chloramphenicol 0.5% drops alone",
+            "Topical pilocarpine eye drops",
+            "Topical antihistamine drops",
+            "Over-the-counter artificial tears only"
+        ],
+        "correct_answer": "Topical corticosteroids and a cycloplegic (e.g. cyclopentolate)",
+        "explanation": "Painful red eye, photophobia, ciliary flush, and a constricted irregular pupil (due to posterior synechiae) in a patient with suspected axial spondyloarthritis point straight to HLA-B27-associated acute anterior uveitis. Urgent ophthalmology treatment uses topical steroids to quell inflammation and a mydriatic/cycloplegic to dilate the pupil, relieve ciliary spasm, and break synechiae."
     },
 
     # =========================================================================
@@ -132,58 +132,58 @@ CLINICAL_QUESTIONS = [
     {
         "type": "sba",
         "category": "Endocrinology / Metabolic",
-        "scenario": "Twenty-four hours after a total thyroidectomy, a 42-year-old woman develops perioral tingling and finger cramps. Inflating a blood pressure cuff above systolic pressure for 2 minutes provokes carpopedal spasm (Trousseau's sign). What is the immediate treatment?",
+        "scenario": "A 59-year-old man with type 2 diabetes presents after 2 days of gastroenteritis with tachypnoea and vomiting. His capillary glucose is only 9.4 mmol/L, yet venous blood gas shows pH 7.18, bicarbonate 11 mmol/L, and blood ketones 5.2 mmol/L. Which medication most likely triggered this?",
         "options": [
-            "Intravenous 10% calcium gluconate",
-            "Intravenous magnesium sulfate alone",
-            "Oral cholecalciferol",
-            "Intravenous hydrocortisone",
-            "Intravenous potassium chloride"
+            "Empagliflozin",
+            "Metformin",
+            "Gliclazide",
+            "Sitagliptin",
+            "Pioglitazone"
         ],
-        "correct_answer": "Intravenous 10% calcium gluconate",
-        "explanation": "Trousseau's sign (carpopedal spasm induced by cuff inflation) is a highly specific bedside indicator of acute hypocalcaemia—here due to inadvertent parathyroid gland injury or removal during thyroidectomy. Symptomatic hypocalcaemia requires immediate IV 10% calcium gluconate with ECG monitoring."
+        "correct_answer": "Empagliflozin",
+        "explanation": "Severe metabolic acidosis and ketonaemia with a normal or near-normal glucose (<11 mmol/L) is euglycaemic diabetic ketoacidosis—a critical trap in patients taking SGLT2 inhibitors (e.g. empagliflozin, dapagliflozin). Ongoing urinary glucose loss keeps blood sugar deceptively modest while dehydration triggers ketogenesis; always check blood ketones in unwell SGLT2 users."
     },
     {
         "type": "sba",
         "category": "Endocrinology / Metabolic",
-        "scenario": "A 36-year-old man experiences episodic pounding headaches, drenching sweats, palpitations, and sudden blood pressure spikes to 210/115 mmHg that resolve within 30 minutes. What is the best first-line screening investigation?",
+        "scenario": "Two weeks after a viral upper respiratory infection, a 38-year-old woman develops palpitations, tremor, low-grade fever, and an exquisitely tender, firm thyroid gland. Bloods show TSH <0.05 mU/L, high free T4, and ESR 72 mm/hr; thyroid scintigraphy shows globally reduced uptake. What is the appropriate treatment?",
         "options": [
-            "Plasma free metanephrines (or 24-hour urinary metanephrines)",
-            "Plasma aldosterone-to-renin ratio",
-            "Overnight dexamethasone suppression test",
-            "Adrenal CT scan as the initial test",
-            "Random serum cortisol"
+            "NSAIDs and a beta-blocker (e.g. propranolol)",
+            "Oral carbimazole 40 mg daily",
+            "Radioactive iodine ablation",
+            "Urgent total thyroidectomy",
+            "Oral levothyroxine immediately"
         ],
-        "correct_answer": "Plasma free metanephrines (or 24-hour urinary metanephrines)",
-        "explanation": "The classic triad of episodic headache, diaphoresis, and palpitations with paroxysmal hypertension points straight to phaeochromocytoma. Biochemical confirmation with plasma free or 24-hour urinary metanephrines always precedes adrenal imaging, and alpha-blockade (phenoxybenzamine/doxazosin) must precede beta-blockade."
+        "correct_answer": "NSAIDs and a beta-blocker (e.g. propranolol)",
+        "explanation": "A painful tender thyroid following a viral illness, markedly elevated ESR, thyrotoxicosis, and low radioiodine uptake confirm subacute (de Quervain's) thyroiditis. Hyperthyroidism here reflects passive leakage of preformed hormone from damaged follicles rather than over-synthesis, so antithyroid drugs (carbimazole) do not work—manage pain with NSAIDs (or prednisolone) and adrenergic symptoms with propranolol."
     },
     {
         "type": "sba",
         "category": "Endocrinology / Metabolic",
-        "scenario": "A 48-year-old man notices his wedding ring no longer fits, his shoe size has risen by two sizes, and his jaw has become prominent. Examination reveals coarse facial features, spade-like hands, and bitemporal hemianopia. What is the initial screening blood test?",
+        "scenario": "A 64-year-old housebound woman presents with generalised bone pain and a waddling gait from proximal muscle weakness. Bloods show low calcium, low phosphate, markedly raised alkaline phosphatase (ALP), elevated PTH, and severely low 25-hydroxyvitamin D. Pelvic X-ray shows linear Looser's zones. What is the diagnosis?",
         "options": [
-            "Serum insulin-like growth factor 1 (IGF-1)",
-            "Random serum growth hormone level",
-            "Serum prolactin",
-            "9 am serum cortisol",
-            "Thyroid-stimulating hormone (TSH)"
+            "Osteomalacia",
+            "Osteoporosis",
+            "Paget's disease of bone",
+            "Primary hyperparathyroidism",
+            "Multiple myeloma"
         ],
-        "correct_answer": "Serum insulin-like growth factor 1 (IGF-1)",
-        "explanation": "Acral enlargement, prognathism, and bitemporal hemianopia (optic chiasm compression by a pituitary macroadenoma) confirm acromegaly. Because growth hormone is secreted in erratic pulses, serum IGF-1 is the best initial screen, followed by an oral glucose tolerance test (failure of GH suppression)."
+        "correct_answer": "Osteomalacia",
+        "explanation": "Defective mineralisation of osteoid due to severe vitamin D deficiency produces bone pain, proximal myopathy, hypocalcaemia, hypophosphataemia, raised ALP, and secondary hyperparathyroidism. Pseudofractures (Looser's zones) on X-ray clinch osteomalacia; in contrast, osteoporosis shows entirely normal serum biochemistry."
     },
     {
         "type": "sba",
         "category": "Endocrinology / Metabolic",
-        "scenario": "A 39-year-old woman presents with progressive central obesity, round 'moon' facies, proximal muscle weakness, easy bruising, and wide (>1 cm) purple abdominal striae. Which initial test screens for this condition?",
+        "scenario": "A 28-year-old woman presents with 8 months of secondary amenorrhoea and bilateral milky nipple discharge. Urine pregnancy test is negative, serum prolactin is 4,800 mU/L (normal <500), and pituitary MRI shows a 7 mm microadenoma. What is the first-line treatment?",
         "options": [
-            "Overnight 1 mg dexamethasone suppression test",
-            "Short Synacthen (ACTH stimulation) test",
-            "Random afternoon serum cortisol",
-            "Plasma aldosterone-to-renin ratio",
-            "Serum IGF-1"
+            "Oral cabergoline (dopamine agonist)",
+            "Transsphenoidal pituitary surgery",
+            "Combined oral contraceptive pill alone",
+            "Oral octreotide",
+            "Pituitary stereotactic radiotherapy"
         ],
-        "correct_answer": "Overnight 1 mg dexamethasone suppression test",
-        "explanation": "Wide violaceous striae (>1 cm), proximal myopathy, and easy bruising distinguish true Cushing's syndrome from simple obesity. First-line screening uses an overnight 1 mg dexamethasone suppression test (failure to suppress morning cortisol), 24-hour urinary free cortisol, or late-night salivary cortisol."
+        "correct_answer": "Oral cabergoline (dopamine agonist)",
+        "explanation": "Amenorrhoea, galactorrhoea, markedly elevated prolactin, and a pituitary microadenoma confirm a prolactinoma. Because hypothalamic dopamine tonically inhibits prolactin secretion, oral dopamine agonists (cabergoline or bromocriptine) are first-line—normalising prolactin levels, restoring fertility, and shrinking the tumour without surgery."
     },
 
     # =========================================================================
@@ -192,58 +192,58 @@ CLINICAL_QUESTIONS = [
     {
         "type": "sba",
         "category": "Gastroenterology / Clinical Nutrition",
-        "scenario": "A 21-year-old man presents with unexplained cirrhosis, a coarse resting tremor, and mood changes. Slit-lamp examination reveals golden-brown rings around the corneal limbus (Kayser-Fleischer rings). What is the expected serum caeruloplasmin result?",
+        "scenario": "A 54-year-old woman presents with fatigue, intense generalised itching, and yellow xanthelasma around her eyelids. Liver bloods show ALP 420 U/L with normal ALT, and immunology reveals strongly positive anti-mitochondrial antibodies (AMA). What is the first-line disease-modifying treatment?",
         "options": [
-            "Low serum caeruloplasmin",
-            "High serum caeruloplasmin",
-            "Normal serum caeruloplasmin with low urinary copper",
-            "Absent serum ferritin",
-            "Elevated alpha-1 antitrypsin"
+            "Ursodeoxycholic acid (UDCA)",
+            "Oral prednisolone",
+            "Oral methotrexate",
+            "Oral penicillamine",
+            "Urgent ERCP sphincterotomy"
         ],
-        "correct_answer": "Low serum caeruloplasmin",
-        "explanation": "Kayser-Fleischer rings (copper deposition in Descemet's membrane) paired with liver disease and neuropsychiatric signs confirm Wilson's disease (autosomal recessive ATP7B mutation). Impaired biliary copper excretion leads to low serum caeruloplasmin and high 24-hour urinary copper."
+        "correct_answer": "Ursodeoxycholic acid (UDCA)",
+        "explanation": "Pruritus, fatigue, xanthelasma, a cholestatic liver profile, and AMA positivity in a middle-aged woman confirm primary biliary cholangitis (PBC)—an autoimmune destruction of intrahepatic bile ducts. Lifelong ursodeoxycholic acid (UDCA) slows histological progression and improves transplant-free survival (while colestyramine eases pruritus)."
     },
     {
         "type": "sba",
         "category": "Gastroenterology / Clinical Nutrition",
-        "scenario": "A 52-year-old man presents with newly diagnosed diabetes mellitus, cirrhosis, pain in his 2nd and 3rd MCP joints, and diffuse slate-grey 'bronze' skin hyperpigmentation. Which blood test pair is the initial screen?",
+        "scenario": "An 81-year-old woman with recurrent biliary colic develops bilious vomiting and abdominal distension. Abdominal CT demonstrates dilated small-bowel loops, gas within the intrahepatic biliary tree (pneumobilia), and an obstructing calcified mass impacted at the ileocaecal valve. What is the diagnosis?",
         "options": [
-            "Transferrin saturation and serum ferritin",
-            "Serum caeruloplasmin and urinary copper",
-            "Anti-mitochondrial antibodies and ALP",
-            "Alpha-fetoprotein and liver ultrasound",
-            "Serum amylase and lipase"
+            "Gallstone ileus",
+            "Sigmoid volvulus",
+            "Adhesive small-bowel obstruction",
+            "Acute ascending cholangitis",
+            "Intussusception"
         ],
-        "correct_answer": "Transferrin saturation and serum ferritin",
-        "explanation": "The classic 'bronze diabetes' triad of cirrhosis, diabetes, and slate-grey skin pigmentation—often accompanied by 2nd/3rd MCP arthropathy—indicates hereditary haemochromatosis (HFE C282Y mutation). First-line screening looks for raised transferrin saturation (>45%) and elevated serum ferritin."
+        "correct_answer": "Gallstone ileus",
+        "explanation": "Small-bowel obstruction, pneumobilia (air entering the biliary tree via a cholecystoduodenal fistula), and an ectopic gallstone make up Rigler's triad—diagnostic of gallstone ileus. Despite its name, it is a true mechanical obstruction, typically lodging at the narrowest part of the small bowel: the terminal ileum/ileocaecal valve."
     },
     {
         "type": "sba",
         "category": "Gastroenterology / Clinical Nutrition",
-        "scenario": "A 34-year-old woman has a 1-year history of progressive dysphagia to both solids and liquids from onset, with regurgitation of undigested food. Barium swallow reveals a dilated oesophagus tapering smoothly to a 'bird's beak' narrowing. What is the diagnosis?",
+        "scenario": "A 36-year-old man with ulcerative colitis develops progressive pruritus and jaundice. Bloods show elevated ALP and positive p-ANCA, and MRCP demonstrates alternating strictures and dilatations creating a 'beaded' appearance of the bile ducts. This carries a high lifetime risk of which malignancy?",
         "options": [
-            "Achalasia",
+            "Cholangiocarcinoma",
+            "Gastric adenocarcinoma",
+            "Pancreatic neuroendocrine tumour",
             "Oesophageal squamous cell carcinoma",
-            "Diffuse oesophageal spasm",
-            "Peptic oesophageal stricture",
-            "Pharyngeal pouch (Zenker's diverticulum)"
+            "Renal cell carcinoma"
         ],
-        "correct_answer": "Achalasia",
-        "explanation": "Dysphagia to both solids and liquids right from the start plus a classic 'bird's beak' tapering on barium swallow points straight to achalasia—caused by degeneration of inhibitory ganglion cells in Auerbach's myenteric plexus, preventing lower oesophageal sphincter relaxation."
+        "correct_answer": "Cholangiocarcinoma",
+        "explanation": "Ulcerative colitis, cholestatic LFTs, p-ANCA positivity, and 'beaded' strictures on MRCP identify primary sclerosing cholangitis (PSC). PSC carries a 10–15% lifetime risk of cholangiocarcinoma (as well as markedly increasing colorectal cancer risk in UC, mandating annual colonoscopic surveillance)."
     },
     {
         "type": "sba",
         "category": "Gastroenterology / Clinical Nutrition",
-        "scenario": "A 78-year-old care-home resident presents with absolute constipation and massive tympanic abdominal distension. Plain abdominal X-ray shows a hugely dilated loop of large bowel arising from the pelvis in a 'coffee bean' shape. What is the initial management?",
+        "scenario": "A 57-year-old man develops sudden excruciating retrosternal chest pain and breathlessness immediately after violent vomiting following a heavy meal. Examination reveals crackling subcutaneous emphysema over his neck, and chest X-ray shows pneumomediastinum and a left pleural effusion. What is the diagnosis?",
         "options": [
-            "Flexible sigmoidoscopy and decompression",
-            "Oral osmotic laxatives and observation",
-            "Immediate emergency total colectomy",
-            "Nasogastric tube alone without endoscopy",
-            "Urgent upper GI endoscopy"
+            "Boerhaave's syndrome (oesophageal perforation)",
+            "Mallory-Weiss mucosal tear",
+            "Acute myocardial infarction",
+            "Spontaneous pneumothorax",
+            "Acute pancreatitis"
         ],
-        "correct_answer": "Flexible sigmoidoscopy and decompression",
-        "explanation": "A giant 'coffee bean' loop of dilated colon pointing towards the right upper quadrant on abdominal X-ray confirms sigmoid volvulus. Provided there are no signs of ischaemia or perforation, first-line treatment is urgent decompression via flexible sigmoidoscopy and flatus tube insertion."
+        "correct_answer": "Boerhaave's syndrome (oesophageal perforation)",
+        "explanation": "Violent retching followed by severe chest pain, neck subcutaneous emphysema, and pneumomediastinum (Mackler's triad) points to Boerhaave's syndrome—a full-thickness transmural oesophageal rupture, unlike a superficial Mallory-Weiss tear which causes painless haematemesis. Urgent surgical/endoscopic repair and broad-spectrum IV antibiotics are critical."
     },
 
     # =========================================================================
@@ -252,58 +252,58 @@ CLINICAL_QUESTIONS = [
     {
         "type": "sba",
         "category": "Infectious Diseases / Haematology / Immunology / Allergies / Genetics",
-        "scenario": "A 64-year-old man presents with fatigue, spontaneous bruising, gum hypertrophy, and pancytopenia. His peripheral blood film shows numerous myeloblasts containing needle-like pink cytoplasmic inclusions (Auer rods). What is the diagnosis?",
+        "scenario": "A 26-year-old man has recurrent episodes of dramatic, non-itchy lip and laryngeal swelling alongside severe abdominal pain, with no urticarial wheals. Attacks fail to respond to adrenaline, antihistamines, or corticosteroids. Between attacks, serum C4 complement is consistently low. What is the underlying deficiency?",
         "options": [
-            "Acute myeloid leukaemia (AML)",
-            "Acute lymphoblastic leukaemia (ALL)",
-            "Chronic lymphocytic leukaemia (CLL)",
-            "Chronic myeloid leukaemia (CML)",
-            "Myelodysplastic syndrome"
+            "C1-esterase inhibitor deficiency",
+            "IgE mast cell hypersensitivity",
+            "Selective IgA deficiency",
+            "Factor XII deficiency",
+            "Myeloperoxidase deficiency"
         ],
-        "correct_answer": "Acute myeloid leukaemia (AML)",
-        "explanation": "Auer rods—needle-shaped aggregates of myeloperoxidase granules inside myeloblasts—are the unmistakable hallmark of acute myeloid leukaemia (AML), and are especially abundant in acute promyelocytic leukaemia (APML, t(15;17)). Gum infiltration is a classic additional clue in monocytic AML."
+        "correct_answer": "C1-esterase inhibitor deficiency",
+        "explanation": "Non-pruritic angioedema without urticaria that ignores adrenaline, antihistamines, and steroids—paired with a low C4 level—is classic for hereditary angioedema (C1-esterase inhibitor deficiency). Swelling is driven by excess bradykinin rather than histamine, so acute airway episodes require C1-inhibitor concentrate or icatibant."
     },
     {
         "type": "sba",
         "category": "Infectious Diseases / Haematology / Immunology / Allergies / Genetics",
-        "scenario": "A 24-year-old man presents with painless, rubbery cervical lymphadenopathy that aches noticeably after drinking alcohol, alongside drenching night sweats. Excision biopsy reveals large binucleated 'owl's eye' Reed-Sternberg cells. What is the diagnosis?",
+        "scenario": "A 35-year-old woman presents with fever, fluctuating confusion, Hb 82 g/L, platelets 16 × 10⁹/L, and acute kidney injury, yet her PT and APTT are completely normal. Her blood film shows abundant fragmented red cells (schistocytes). What is the urgent first-line treatment?",
         "options": [
-            "Hodgkin lymphoma",
-            "Burkitt lymphoma",
-            "Infectious mononucleosis",
-            "Diffuse large B-cell lymphoma",
-            "Tuberculous lymphadenitis"
+            "Urgent plasma exchange",
+            "Immediate pooled platelet transfusion",
+            "Intravenous heparin infusion",
+            "Oral aspirin monotherapy",
+            "Urgent splenectomy"
         ],
-        "correct_answer": "Hodgkin lymphoma",
-        "explanation": "Alcohol-induced lymph node pain in a young adult combined with binucleated 'owl's eye' Reed-Sternberg cells (CD15+, CD30+) on lymph node biopsy confirms Hodgkin lymphoma. It typically spreads predictably to contiguous lymph node groups and carries a high cure rate."
+        "correct_answer": "Urgent plasma exchange",
+        "explanation": "Microangiopathic haemolytic anaemia (schistocytes), severe thrombocytopenia, fever, neurological signs, and AKI with normal clotting define thrombotic thrombocytopenic purpura (TTP), caused by ADAMTS13 deficiency. Immediate plasma exchange removes inhibitory autoantibodies and restores ADAMTS13—never transfuse platelets unless life-threatening haemorrhage occurs, as this fuels microvascular thrombosis."
     },
     {
         "type": "sba",
         "category": "Infectious Diseases / Haematology / Immunology / Allergies / Genetics",
-        "scenario": "An unvaccinated 5-year-old boy presents with high fever, cough, coryza, and red watery eyes. Examination of his buccal mucosa shows tiny white 'grains of salt' spots on an erythematous base (Koplik spots) just before a rash begins behind his ears. What is the diagnosis?",
+        "scenario": "A 34-year-old man returns from Nigeria 10 days ago with high swinging fevers, rigors, headache, thrombocytopenia, and mild jaundice. A single malaria rapid diagnostic test and first blood film are negative. What is the gold-standard diagnostic strategy?",
         "options": [
-            "Measles",
-            "Rubella",
-            "Scarlet fever",
-            "Kawasaki disease",
-            "Roseola infantum"
+            "Three thick and thin blood films over 48 hours",
+            "Exclude malaria based on the single negative film",
+            "Single venous blood culture incubated for 5 days",
+            "Empirical doxycycline without further testing",
+            "Urine microscopy for malarial trophozoites"
         ],
-        "correct_answer": "Measles",
-        "explanation": "The prodrome of the '3 Cs' (cough, coryza, conjunctivitis) followed by Koplik spots on the buccal mucosa opposite the molars confirms measles before the maculopapular rash even spreads from behind the ears downwards. Notify public health immediately."
+        "correct_answer": "Three thick and thin blood films over 48 hours",
+        "explanation": "Never rule out malaria after one negative blood film—parasitaemia fluctuates cyclically as synchronised schizonts rupture red cells, and early sequestration can hide parasites from peripheral blood. UK guidelines require three serial thick (sensitive) and thin (species-identifying) blood films 12–24 hours apart over 48 hours."
     },
     {
         "type": "sba",
         "category": "Infectious Diseases / Haematology / Immunology / Allergies / Genetics",
-        "scenario": "A 70-year-old woman presents with worsening back pain, fatigue, hypercalcaemia, renal impairment, and anaemia. Blood film shows stacks of red cells (rouleaux formation), and skull X-ray reveals 'punched-out' lytic lesions. What is the diagnosis?",
+        "scenario": "A 66-year-old man receiving prophylactic low-molecular-weight heparin for 8 days after hip surgery develops a swollen calf from a new DVT while his platelets drop from 260 to 95 × 10⁹/L. What is the immunological mechanism behind this paradoxical thrombosis?",
         "options": [
-            "Multiple myeloma",
-            "Primary hyperparathyroidism",
-            "Paget's disease of bone",
-            "Waldenström macroglobulinaemia",
-            "Chronic lymphocytic leukaemia"
+            "IgG antibodies against platelet factor 4 (PF4)–heparin complexes",
+            "Direct complement lysis of circulating megakaryocytes",
+            "IgM cold agglutinins binding endothelial nitric oxide synthase",
+            "Anti-cardiolipin antibodies inhibiting factor XIII",
+            "Drug-induced immune suppression of hepatic thrombopoietin"
         ],
-        "correct_answer": "Multiple myeloma",
-        "explanation": "The CRAB tetrad (hyperCalcaemia, Renal impairment, Anaemia, Bone pain/lytic lesions) plus rouleaux on blood film and 'punched-out' lytic skull lesions confirms multiple myeloma—a clonal plasma cell malignancy diagnosed via serum protein electrophoresis and bone marrow biopsy."
+        "correct_answer": "IgG antibodies against platelet factor 4 (PF4)–heparin complexes",
+        "explanation": "A >50% platelet drop starting 5–10 days after heparin exposure—paradoxically accompanied by new venous or arterial thrombosis—is heparin-induced thrombocytopenia (HIT). IgG antibodies cross-link PF4–heparin complexes on platelets, causing intense platelet activation and consumption. Stop all heparin immediately and switch to a non-heparin anticoagulant (e.g. argatroban or fondaparinux)."
     },
 
     # =========================================================================
@@ -312,58 +312,58 @@ CLINICAL_QUESTIONS = [
     {
         "type": "sba",
         "category": "Musculoskeletal",
-        "scenario": "A 38-year-old man with chronic inflammatory lower back pain has restricted lumbar flexion (positive Schober's test). Lumbar spine X-ray shows bridging syndesmophytes fusing the vertebrae into a 'bamboo spine'. Which HLA allele is strongly associated?",
+        "scenario": "A 72-year-old man notices his hats no longer fit, worsening bilateral hearing loss, and bowing of his right shin with deep aching pain. Bloods show an isolated raised alkaline phosphatase (ALP 680 U/L) with normal calcium, phosphate, and GGT. What is the first-line treatment for his bone pain?",
         "options": [
-            "HLA-B27",
-            "HLA-DR4",
-            "HLA-DQ2",
-            "HLA-B51",
-            "HLA-DR2"
+            "Bisphosphonate therapy (e.g. IV zoledronic acid)",
+            "High-dose oral prednisolone",
+            "Oral methotrexate",
+            "Allopurinol",
+            "Calcitonin nasal spray long-term"
         ],
-        "correct_answer": "HLA-B27",
-        "explanation": "A 'bamboo spine' from calcified syndesmophytes and sacroiliac fusion is the classic late radiographic feature of ankylosing spondylitis (axial spondyloarthritis). Over 90% of affected patients carry the HLA-B27 allele."
+        "correct_answer": "Bisphosphonate therapy (e.g. IV zoledronic acid)",
+        "explanation": "Enlarging skull size, cranial nerve compression deafness, sabre-like tibial bowing, and an isolated high bone-derived ALP with normal calcium/phosphate point to Paget's disease of bone. Disordered osteoclastic resorption followed by chaotic woven bone formation responds well to potent bisphosphonates (zoledronic acid or risedronate)."
     },
     {
         "type": "sba",
         "category": "Musculoskeletal",
-        "scenario": "A 74-year-old woman develops an acutely hot, swollen right knee. Knee X-ray shows linear calcification of the articular cartilage (chondrocalcinosis), and joint fluid microscopy reveals weakly positively birefringent rhomboid-shaped crystals. What is the diagnosis?",
+        "scenario": "A 22-year-old man falls onto an outstretched hand and has focal tenderness in the anatomical snuffbox and pain on axial thumb compression. Initial dedicated scaphoid X-rays show no fracture. What is the safest management?",
         "options": [
-            "Pseudogout (calcium pyrophosphate deposition)",
-            "Acute gout",
-            "Septic arthritis",
+            "Immobilise the wrist and arrange MRI (or repeat X-ray in 10–14 days)",
+            "Reassure him it is a wrist sprain and discharge without a splint",
+            "Start physiotherapy mobilisation exercises immediately",
+            "Perform open reduction and internal fixation today",
+            "Apply a tight crepe bandage and review in 6 weeks"
+        ],
+        "correct_answer": "Immobilise the wrist and arrange MRI (or repeat X-ray in 10–14 days)",
+        "explanation": "Anatomical snuffbox tenderness after a FOOSH must be treated as a scaphoid fracture even when initial X-rays look normal, as hairline fractures are frequently radiographically occult at presentation. Immobilise in a splint and arrange MRI (or repeat X-ray at 10–14 days)—missing one risks avascular necrosis of the proximal pole due to its retrograde blood supply."
+    },
+    {
+        "type": "sba",
+        "category": "Musculoskeletal",
+        "scenario": "Three weeks after successful treatment for Chlamydia trachomatis urethritis, a 25-year-old man develops a painful swollen left knee (sterile joint aspirate), bilateral non-purulent conjunctivitis, and painless shallow red ulcers on his glans penis. What is the diagnosis?",
+        "options": [
             "Reactive arthritis",
+            "Disseminated gonococcal arthritis",
+            "Septic arthritis",
+            "Secondary syphilis",
             "Rheumatoid arthritis"
         ],
-        "correct_answer": "Pseudogout (calcium pyrophosphate deposition)",
-        "explanation": "Chondrocalcinosis on X-ray and weakly positively birefringent rhomboid crystals under polarised light confirm pseudogout (CPPD), most commonly affecting the knee or wrist. By contrast, gout displays strongly negatively birefringent needle-shaped monosodium urate crystals."
+        "correct_answer": "Reactive arthritis",
+        "explanation": "Sterile oligoarthritis, conjunctivitis, and urethritis ('can't see, can't pee, can't climb a tree') following a sexually transmitted (Chlamydia) or gastrointestinal (Campylobacter, Salmonella, Shigella) trigger confirm reactive arthritis. Circinate balanitis (painless glans erosions) and keratoderma blennorrhagica on the soles are classic extra-articular clues."
     },
     {
         "type": "sba",
         "category": "Musculoskeletal",
-        "scenario": "A 67-year-old woman has chronic hand pain worse after gardening, with 10 minutes of morning stiffness. Examination reveals hard bony nodules at the distal interphalangeal joints (Heberden's nodes) and proximal interphalangeal joints (Bouchard's nodes). What is the diagnosis?",
+        "scenario": "A 51-year-old woman presents with severe Raynaud's phenomenon, tight shiny skin confined to her fingers (sclerodactyly), tiny dilated blood vessels over her cheeks, and troublesome acid reflux. Which autoantibody is classically associated with this limited cutaneous pattern?",
         "options": [
-            "Osteoarthritis",
-            "Rheumatoid arthritis",
-            "Psoriatic arthritis",
-            "Tophaceous gout",
-            "Systemic sclerosis"
+            "Anti-centromere antibodies",
+            "Anti-Scl-70 (topoisomerase I) antibodies",
+            "Anti-double-stranded DNA antibodies",
+            "Anti-CCP antibodies",
+            "Anti-Jo-1 antibodies"
         ],
-        "correct_answer": "Osteoarthritis",
-        "explanation": "Brief morning stiffness (<30 minutes), pain aggravated by use, and bony osteophytic swellings at the DIP joints (Heberden's nodes) and PIP joints (Bouchard's nodes) point straight to osteoarthritis. Rheumatoid arthritis classically spares the DIP joints."
-    },
-    {
-        "type": "sba",
-        "category": "Musculoskeletal",
-        "scenario": "A 15-year-old boy has 6 weeks of worsening night-time pain and swelling just above his right knee. Plain X-ray shows a destructive distal femoral lesion with periosteal elevation forming a 'Codman's triangle' and a 'sunburst' spiculated pattern. What is the diagnosis?",
-        "options": [
-            "Osteosarcoma",
-            "Ewing's sarcoma",
-            "Osteoid osteoma",
-            "Giant cell tumour of bone",
-            "Simple bone cyst"
-        ],
-        "correct_answer": "Osteosarcoma",
-        "explanation": "Night-time metaphyseal bone pain around the knee in an adolescent combined with Codman's triangle and a 'sunburst' periosteal reaction on X-ray is the classic presentation of osteosarcoma (whereas Ewing's sarcoma typically shows diaphyseal 'onion-skinning')."
+        "correct_answer": "Anti-centromere antibodies",
+        "explanation": "Calcinosis, Raynaud's, Esophageal dysmotility, Sclerodactyly, and Telangiectasia (CREST) represent limited cutaneous systemic sclerosis, strongly linked to anti-centromere antibodies (and late pulmonary arterial hypertension). Diffuse cutaneous systemic sclerosis, by contrast, is associated with anti-Scl-70 antibodies and pulmonary fibrosis."
     },
 
     # =========================================================================
@@ -372,58 +372,58 @@ CLINICAL_QUESTIONS = [
     {
         "type": "sba",
         "category": "Paediatrics",
-        "scenario": "An 8-month-old boy has episodes of inconsolable crying where he draws his knees up to his chest, a sausage-shaped RUQ mass, and passes 'redcurrant jelly' stool. Ultrasound shows a 'target' (doughnut) sign. What is the first-line treatment?",
+        "scenario": "A 3-year-old boy has had a high fever for 6 days despite paracetamol, alongside bilateral non-purulent conjunctivitis, cracked red lips, a 'strawberry tongue', swollen hands and feet, and unilateral cervical lymphadenopathy. Alongside aspirin, which urgent treatment prevents coronary artery aneurysms?",
         "options": [
-            "Pneumatic (air) enema reduction",
-            "Immediate laparotomy and bowel resection",
-            "Oral polyethylene glycol laxatives",
-            "Intravenous antibiotics and observation",
-            "Rectal suction biopsy"
+            "Intravenous immunoglobulin (IVIG)",
+            "Intravenous benzylpenicillin",
+            "Oral prednisolone monotherapy",
+            "Oral aciclovir",
+            "Intramuscular adrenaline"
         ],
-        "correct_answer": "Pneumatic (air) enema reduction",
-        "explanation": "Paroxysmal colicky pain with drawing up of the legs, 'redcurrant jelly' stool, and a target sign on ultrasound confirm intussusception (telescoping of bowel, usually ileocolic). In a stable child without peritonitis, pneumatic (air) enema reduction is first-line."
+        "correct_answer": "Intravenous immunoglobulin (IVIG)",
+        "explanation": "Fever >=5 days plus at least 4 of the 5 'CRASH & Burn' criteria (Conjunctivitis, Rash, Adenopathy, Strawberry tongue/lips, Hand/foot oedema) confirms Kawasaki disease. Prompt IVIG (ideally within 10 days of fever onset) alongside aspirin slashes the risk of coronary artery aneurysms from ~25% to <5%."
     },
     {
         "type": "sba",
         "category": "Paediatrics",
-        "scenario": "A 5-week-old boy has forceful, projectile non-bilious vomiting after every feed yet remains ravenously hungry. Examination reveals a palpable 'olive-shaped' mass in the right upper quadrant. What blood gas abnormality is classic?",
+        "scenario": "An unvaccinated 4-month-old infant has 2 weeks of paroxysmal coughing fits ending in a high-pitched inspiratory 'whoop' and post-cough vomiting. Full blood count shows a striking lymphocytosis (38 × 10⁹/L). Provided onset was within 21 days, what is the antibiotic of choice?",
         "options": [
-            "Hypochloraemic, hypokalaemic metabolic alkalosis",
-            "Hyperchloraemic metabolic acidosis",
-            "High-anion-gap lactic acidosis",
-            "Respiratory alkalosis with hyperkalaemia",
-            "Hypernatraemic metabolic acidosis"
+            "Oral azithromycin or clarithromycin",
+            "Oral amoxicillin",
+            "Oral co-trimoxazole alone",
+            "Oral ciprofloxacin",
+            "No antibiotics; supportive care only"
         ],
-        "correct_answer": "Hypochloraemic, hypokalaemic metabolic alkalosis",
-        "explanation": "Projectile non-bilious vomiting in a hungry 2–8-week-old infant with an 'olive' mass confirms hypertrophic pyloric stenosis. Persistent loss of gastric hydrochloric acid (H+ and Cl-) plus renal potassium exchange produces the classic hypochloraemic, hypokalaemic metabolic alkalosis."
+        "correct_answer": "Oral azithromycin or clarithromycin",
+        "explanation": "Paroxysmal coughing bouts, an inspiratory 'whoop', post-tussive vomiting, and marked lymphocytosis in an unvaccinated infant indicate pertussis (Bordetella pertussis). A macrolide (azithromycin or clarithromycin) given within 21 days cuts infectivity—requiring 48 hours of antibiotics (or 21 days from onset) off nursery."
     },
     {
         "type": "sba",
         "category": "Paediatrics",
-        "scenario": "An unvaccinated 3-year-old boy presents with high fever, muffled voice, drooling, inspiratory stridor, and sits leaning forward in the 'tripod position'. What is the single most important immediate action?",
+        "scenario": "A thriving 3-week-old breastfed neonate remains persistently jaundiced, and his parents report his stools look pale and chalky while his urine leaves dark yellow stains on his nappy. Split bilirubin confirms a raised conjugated fraction. What critical diagnosis must be excluded immediately?",
         "options": [
-            "Do not examine the throat; call senior anaesthetics and ENT to secure the airway",
-            "Inspect the pharynx with a tongue depressor to exclude tonsillitis",
-            "Send him immediately to radiology for a lateral neck X-ray",
-            "Administer oral amoxicillin and observe in the waiting room",
-            "Obtain intravenous access and take blood cultures immediately"
+            "Biliary atresia",
+            "Physiological breast milk jaundice",
+            "ABO haemolytic disease",
+            "Gilbert's syndrome",
+            "Congenital hypothyroidism"
         ],
-        "correct_answer": "Do not examine the throat; call senior anaesthetics and ENT to secure the airway",
-        "explanation": "High fever, drooling, toxic appearance, muffled voice, and the tripod posture indicate acute epiglottitis (typically Haemophilus influenzae type b; 'thumbprint' sign on X-ray). Agitating the child with throat exams, cannulation, or X-rays can trigger fatal complete airway obstruction—secure the airway first."
+        "correct_answer": "Biliary atresia",
+        "explanation": "Prolonged neonatal jaundice (>14 days in term babies) with pale acholic stools, dark urine, and conjugated hyperbilirubinaemia (>25 µmol/L or >20% of total) signals biliary atresia until proven otherwise. Unlike harmless breast milk jaundice (unconjugated), biliary atresia needs Kasai portoenterostomy ideally before 6–8 weeks of age to prevent cirrhosis."
     },
     {
         "type": "sba",
         "category": "Paediatrics",
-        "scenario": "A 6-year-old girl develops a bright red 'slapped cheek' rash sparing her mouth and nasal bridge, followed 2 days later by a lacy, reticular rash on her arms and thighs. What is the causative virus?",
+        "scenario": "An obese 13-year-old boy presents with a 3-week limp and intermittent right knee pain. Knee examination and knee X-rays are completely normal, but his right leg lies externally rotated and passive internal rotation of the right hip causes sharp groin pain. What is the diagnosis?",
         "options": [
-            "Parvovirus B19",
-            "Human herpesvirus 6 (HHV-6)",
-            "Coxsackievirus A16",
-            "Measles morbillivirus",
-            "Epstein-Barr virus"
+            "Slipped capital femoral epiphysis (SCFE)",
+            "Perthes disease",
+            "Transient synovitis",
+            "Osgood-Schlatter disease",
+            "Juvenile idiopathic arthritis"
         ],
-        "correct_answer": "Parvovirus B19",
-        "explanation": "A fiery red 'slapped cheek' facial rash followed by a lacy reticular rash on the limbs confirms erythema infectiosum (fifth disease), caused by Parvovirus B19. Once the rash appears, the child is no longer infectious—though pregnant contacts and sickle cell patients require assessment."
+        "correct_answer": "Slipped capital femoral epiphysis (SCFE)",
+        "explanation": "Obese adolescent boy + knee pain (referred via the obturator nerve) + obligate external rotation and lost internal rotation of the hip is a classic exam trap for slipped capital femoral epiphysis (SCFE). Never stop at a normal knee X-ray—always examine the hip and get frog-leg lateral pelvic X-rays before pinning."
     },
 
     # =========================================================================
@@ -432,58 +432,58 @@ CLINICAL_QUESTIONS = [
     {
         "type": "sba",
         "category": "Pharmacology",
-        "scenario": "A 22-year-old woman presents 5 hours after ingesting 18 g of paracetamol. Her 4-hour plasma paracetamol level plots above the treatment line, so IV N-acetylcysteine is started. How does N-acetylcysteine protect the liver?",
+        "scenario": "A 72-year-old man is stabilised on oral amiodarone 200 mg daily for recurrent ventricular tachycardia. Which routine blood tests are mandatory every 6 months to detect the commonest organ toxicities?",
         "options": [
-            "Replenishes hepatic glutathione stores to detoxify NAPQI",
-            "Inhibits gastric paracetamol absorption in the duodenum",
-            "Induces renal excretion of unchanged paracetamol",
-            "Directly chelates paracetamol in the bloodstream",
-            "Blocks hepatic glucuronidation enzymes"
+            "Thyroid function tests (TFTs) and liver function tests (LFTs)",
+            "Serum amylase and fasting lipid profile",
+            "Coagulation screen and serum ferritin",
+            "Serum cortisol and serum magnesium",
+            "Creatine kinase and serum urate"
         ],
-        "correct_answer": "Replenishes hepatic glutathione stores to detoxify NAPQI",
-        "explanation": "In paracetamol overdose, normal glucuronidation and sulfation pathways saturate, shunting metabolism via CYP450 to the toxic metabolite NAPQI. N-acetylcysteine provides cysteine to replenish hepatic glutathione stores, which conjugate and neutralise NAPQI before it causes centrilobular necrosis."
+        "correct_answer": "Thyroid function tests (TFTs) and liver function tests (LFTs)",
+        "explanation": "Amiodarone is iodine-rich and heavily lipophilic with a huge half-life (~50 days), frequently causing both hypothyroidism and hyperthyroidism as well as hepatotoxicity (plus pulmonary fibrosis and corneal microdeposits). BNF mandates checking TFTs and LFTs before starting and every 6 months thereafter."
     },
     {
         "type": "sba",
         "category": "Pharmacology",
-        "scenario": "A 45-year-old man becomes deeply sedated with respiratory depression (RR 6/min) after receiving intravenous midazolam for a colonoscopy. What is the specific pharmacological reversal agent?",
+        "scenario": "A 65-year-old man taking clopidogrel 75 mg daily after an NSTEMI requires a proton pump inhibitor for dyspepsia. Why do MHRA and BNF advise avoiding omeprazole or esomeprazole with clopidogrel?",
         "options": [
-            "Intravenous flumazenil",
-            "Intravenous naloxone",
-            "Intravenous protamine sulfate",
-            "Intravenous atropine",
-            "Intravenous glucagon"
+            "They inhibit CYP2C19, blocking activation of the clopidogrel prodrug",
+            "They induce CYP3A4, accelerating clopidogrel toxicity",
+            "They chelate clopidogrel in the stomach, preventing absorption",
+            "They cause fatal bone marrow suppression with antiplatelets",
+            "They directly antagonise P2Y12 receptors on platelets"
         ],
-        "correct_answer": "Intravenous flumazenil",
-        "explanation": "Flumazenil is a competitive antagonist at the GABAA benzodiazepine binding site and rapidly reverses iatrogenic benzodiazepine sedation. (Note: it is avoided in mixed overdoses or chronic benzodiazepine users because it can precipitate refractory seizures.)"
+        "correct_answer": "They inhibit CYP2C19, blocking activation of the clopidogrel prodrug",
+        "explanation": "Clopidogrel is a prodrug that relies on hepatic CYP2C19 conversion to its active antiplatelet metabolite. Omeprazole and esomeprazole strongly inhibit CYP2C19, blunting clopidogrel's antiplatelet protection and increasing cardiovascular risk—choose lansoprazole or pantoprazole instead."
     },
     {
         "type": "sba",
         "category": "Pharmacology",
-        "scenario": "A 51-year-old farmer exposed to agricultural pesticide arrives with pinpoint pupils, profuse salivation, lacrimation, bronchorrhoea, bradycardia, and muscle fasciculations. What is the immediate first-line antidote?",
+        "scenario": "Six weeks after starting lisinopril for hypertension, a 58-year-old non-smoking woman develops a persistent dry, tickly cough worse at night. Her chest examination and chest X-ray are clear. What causes this side effect and how should it be managed?",
         "options": [
-            "Intravenous atropine",
+            "Bradykinin accumulation; switch to an angiotensin receptor blocker (e.g. losartan)",
+            "Histamine release; add an oral H1 antihistamine",
+            "Cholinergic bronchospasm; add an inhaled corticosteroid",
+            "Pulmonary fibrosis; stop lisinopril and refer for chest CT",
+            "Renal prostaglandin surge; halve the lisinopril dose"
+        ],
+        "correct_answer": "Bradykinin accumulation; switch to an angiotensin receptor blocker (e.g. losartan)",
+        "explanation": "ACE (kininase II) normally breaks down bradykinin in the pulmonary circulation; ACE inhibition causes bradykinin and substance P to accumulate, irritating bronchial C-fibres and triggering a dry cough in ~10–15% of patients. ARBs block angiotensin II receptors without affecting bradykinin, resolving the cough."
+    },
+    {
+        "type": "sba",
+        "category": "Pharmacology",
+        "scenario": "Two hours after receiving intravenous metoclopramide for gastroenteritis vomiting, a 19-year-old woman develops painful involuntary neck twisting (torticollis) and fixed upward deviation of her eyes (oculogyric crisis). What is the immediate antidote?",
+        "options": [
+            "Intravenous or intramuscular procyclidine",
             "Intravenous naloxone",
             "Intravenous flumazenil",
-            "Intravenous N-acetylcysteine",
+            "Oral haloperidol",
             "Intravenous calcium gluconate"
         ],
-        "correct_answer": "Intravenous atropine",
-        "explanation": "Organophosphate pesticides irreversibly inhibit acetylcholinesterase, flooding muscarinic and nicotinic synapses (SLUDGE: salivation, lacrimation, urination, diarrhoea, GI cramps, emesis + miosis and bronchorrhoea). High-dose IV atropine competitively blocks muscarinic receptors to dry lethal airway secretions (followed by pralidoxime)."
-    },
-    {
-        "type": "sba",
-        "category": "Pharmacology",
-        "scenario": "A 68-year-old man develops major bleeding shortly after starting an intravenous unfractionated heparin infusion, with an APTT ratio of 4.2. Which specific antidote immediately reverses unfractionated heparin?",
-        "options": [
-            "Intravenous protamine sulfate",
-            "Intravenous phytomenadione (vitamin K1)",
-            "Intravenous idarucizumab",
-            "Intravenous tranexamic acid alone",
-            "Intravenous 4-factor prothrombin complex concentrate"
-        ],
-        "correct_answer": "Intravenous protamine sulfate",
-        "explanation": "Protamine sulfate is a strongly basic (positively charged) protein that binds directly to acidic (negatively charged) unfractionated heparin, forming a stable inactive complex that immediately neutralises its anticoagulant activity."
+        "correct_answer": "Intravenous or intramuscular procyclidine",
+        "explanation": "Painful torticollis and an oculogyric crisis after a dopamine D2-receptor antagonist (like metoclopramide, especially in young women) represent an acute dystonic reaction caused by striatal cholinergic excess. An antimuscarinic agent such as IV or IM procyclidine reverses the spasm within minutes."
     },
 
     # =========================================================================
@@ -492,58 +492,58 @@ CLINICAL_QUESTIONS = [
     {
         "type": "sba",
         "category": "Psychiatry / Neurology",
-        "scenario": "A 24-year-old cyclist struck on the temple briefly loses consciousness, recovers (lucid interval), then rapidly deteriorates with a fixed dilated ipsilateral pupil. CT head shows a biconvex 'lemon-shaped' hyperdensity that does not cross suture lines. Which vessel is torn?",
+        "scenario": "A 34-year-old male smoker wakes from sleep at 2 am daily for the past week with agonising boring pain behind his left eye lasting 45 minutes. During attacks he paces restlessly and develops left eye tearing, nasal congestion, and ptosis. What is the first-line acute abortive treatment?",
         "options": [
-            "Middle meningeal artery",
-            "Cortical bridging veins",
-            "Anterior communicating artery",
-            "Middle cerebral artery",
-            "Superior sagittal sinus"
+            "High-flow 100% oxygen and subcutaneous sumatriptan",
+            "Oral ibuprofen and sleeping in a dark room",
+            "High-dose oral prednisolone alone for 6 months",
+            "Oral carbamazepine",
+            "Oral amitriptyline at bedtime"
         ],
-        "correct_answer": "Middle meningeal artery",
-        "explanation": "A lucid interval followed by rapid neurological decline and a biconvex ('lemon-shaped') haematoma bounded by suture lines confirms an acute extradural (epidural) haematoma, classically caused by a pterion fracture tearing the middle meningeal artery."
+        "correct_answer": "High-flow 100% oxygen and subcutaneous sumatriptan",
+        "explanation": "Excruciating unilateral periorbital pain waking the patient at the same time nightly, accompanied by ipsilateral autonomic signs (tearing, rhinorrhoea, Horner's) and severe restlessness, confirms cluster headache. Oral triptans act too slowly—acute attacks are aborted using high-flow 100% oxygen (via non-rebreather mask) and subcutaneous (or nasal) sumatriptan, with verapamil for prophylaxis."
     },
     {
         "type": "sba",
         "category": "Psychiatry / Neurology",
-        "scenario": "A 49-year-old woman develops a sudden 'thunderclap' headache peaking instantly, with neck stiffness. Non-contrast CT head at 14 hours is normal, so a lumbar puncture is performed, revealing yellow CSF supernatant (xanthochromia). What is the diagnosis?",
+        "scenario": "A 36-year-old man with treatment-resistant schizophrenia, stable on clozapine 400 mg/day for 3 years, quits smoking 20 cigarettes daily using nicotine patches. Two weeks later he develops severe sedation, hypersalivation, tachycardia, and a seizure. What caused this clozapine toxicity?",
         "options": [
-            "Subarachnoid haemorrhage",
-            "Bacterial meningitis",
-            "Idiopathic intracranial hypertension",
-            "Cerebral venous sinus thrombosis",
-            "Traumatic lumbar puncture tap"
+            "Stopping tobacco hydrocarbons removes CYP1A2 induction, spiking clozapine levels",
+            "Nicotine patches directly inhibit renal clearance of clozapine",
+            "Smoking cessation causes acute serotonin excess",
+            "Nicotine patches displace clozapine from plasma albumin",
+            "Cigarette withdrawal doubles gut absorption of clozapine"
         ],
-        "correct_answer": "Subarachnoid haemorrhage",
-        "explanation": "CT sensitivity for subarachnoid haemorrhage drops after 6–12 hours. Xanthochromia—yellow discoloration of spun CSF from bilirubin breakdown of red cells, tested >12 hours after headache onset—confirms a true subarachnoid haemorrhage rather than a traumatic tap."
+        "correct_answer": "Stopping tobacco hydrocarbons removes CYP1A2 induction, spiking clozapine levels",
+        "explanation": "Polycyclic aromatic hydrocarbons in tobacco smoke (NOT nicotine itself) potently induce hepatic CYP1A2, which metabolises clozapine. Quitting smoking—even while wearing nicotine patches—rapidly eliminates this induction, causing plasma clozapine concentrations to surge by 50–100% within days; always monitor levels and cut the dose accordingly."
     },
     {
         "type": "sba",
         "category": "Psychiatry / Neurology",
-        "scenario": "A 34-year-old woman has drooping eyelids and double vision that worsen by evening and improve with rest. Sustained upward gaze for 60 seconds provokes progressive ptosis. Which autoantibody is positive in ~85% of cases?",
+        "scenario": "A 47-year-old woman taking lithium carbonate for 10 years presents with intense thirst and passing 5 litres of dilute urine daily. Serum glucose and calcium are normal, serum Na+ is 147 mmol/L, and urine osmolality remains low (<200 mOsm/kg) after exogenous desmopressin. What is the diagnosis?",
         "options": [
-            "Anti-acetylcholine receptor (AChR) antibodies",
-            "Anti-voltage-gated calcium channel (VGCC) antibodies",
-            "Anti-aquaporin-4 antibodies",
-            "Anti-NMDA receptor antibodies",
-            "Anti-Jo-1 antibodies"
+            "Nephrogenic diabetes insipidus",
+            "Cranial diabetes insipidus",
+            "Primary psychogenic polydipsia",
+            "Syndrome of inappropriate ADH (SIADH)",
+            "Osmotic diuresis from diabetes mellitus"
         ],
-        "correct_answer": "Anti-acetylcholine receptor (AChR) antibodies",
-        "explanation": "Fatigable ocular and bulbar weakness that worsens with use and improves with rest is the signature of myasthenia gravis, caused in ~85% of cases by IgG autoantibodies blocking postsynaptic nicotinic acetylcholine receptors at the neuromuscular junction (and associated with thymoma)."
+        "correct_answer": "Nephrogenic diabetes insipidus",
+        "explanation": "Long-term lithium accumulates in renal collecting duct principal cells via ENaC channels and downregulates aquaporin-2 water channels, rendering the kidneys unresponsive to ADH. Persistent dilute polyuria despite desmopressin administration confirms nephrogenic (rather than cranial) diabetes insipidus."
     },
     {
         "type": "sba",
         "category": "Psychiatry / Neurology",
-        "scenario": "A 31-year-old man develops progressive symmetrical ascending leg weakness and absent ankle and knee reflexes 2 weeks after Campylobacter gastroenteritis. What is the classic lumbar puncture finding?",
+        "scenario": "A 62-year-old woman has recurrent 5-second paroxysms of excruciating electric-shock pain shooting across her right cheek, triggered by brushing her teeth or a cold breeze. Neurological examination and cranial nerves are entirely normal. What is the first-line medication?",
         "options": [
-            "Elevated CSF protein with a normal white cell count",
-            "Markedly raised CSF neutrophils with low glucose",
-            "Oligoclonal IgG bands absent from serum",
-            "Xanthochromia with elevated red blood cells",
-            "Low CSF protein with high lymphocytes"
+            "Oral carbamazepine",
+            "Oral sumatriptan",
+            "Oral prednisolone 60 mg daily",
+            "Oral ibuprofen",
+            "Oral propranolol"
         ],
-        "correct_answer": "Elevated CSF protein with a normal white cell count",
-        "explanation": "Ascending symmetrical weakness with areflexia following Campylobacter jejuni infection confirms Guillain-Barré syndrome (acute inflammatory demyelinating polyneuropathy). Lumbar puncture characteristically shows albuminocytologic dissociation: high CSF protein with a normal white cell count."
+        "correct_answer": "Oral carbamazepine",
+        "explanation": "Brief (<2 minutes), lancinating electric-shock pains along the maxillary or mandibular trigeminal branches provoked by light touch, wind, or brushing teeth—with a normal neurological exam—confirm trigeminal neuralgia. NICE recommends oral carbamazepine first-line (and prompt neuroimaging if red flags like sensory loss or young onset are present)."
     },
 
     # =========================================================================
@@ -552,58 +552,58 @@ CLINICAL_QUESTIONS = [
     {
         "type": "sba",
         "category": "Renal / Urology",
-        "scenario": "A 5-year-old boy presents with marked periorbital and leg oedema and frothy urine. Investigations show 4+ proteinuria, serum albumin 18 g/L, and hyperlipidaemia, with normal BP and renal function. What is the commonest underlying cause?",
+        "scenario": "Ten days into oral flucloxacillin for cellulitis, a 63-year-old man develops a fever, maculopapular rash, joint aches, and acute kidney injury (creatinine 245 µmol/L). Bloods show peripheral eosinophilia, and urine microscopy reveals sterile pyuria with white cell casts. What is the diagnosis?",
         "options": [
-            "Minimal change disease",
-            "Membranous nephropathy",
-            "Focal segmental glomerulosclerosis",
+            "Acute interstitial nephritis (AIN)",
+            "Acute tubular necrosis (ATN)",
+            "IgA nephropathy",
             "Post-streptococcal glomerulonephritis",
-            "Diabetic nephropathy"
+            "Haemolytic uraemic syndrome"
         ],
-        "correct_answer": "Minimal change disease",
-        "explanation": "Heavy proteinuria, hypoalbuminaemia (<25 g/L), oedema, and hyperlipidaemia define nephrotic syndrome. In children, ~90% of cases are caused by minimal change disease (podocyte foot-process effacement on electron microscopy), which responds dramatically to oral prednisolone."
+        "correct_answer": "Acute interstitial nephritis (AIN)",
+        "explanation": "The hypersensitivity triad of fever, rash, and eosinophilia paired with AKI, sterile pyuria, and white cell casts shortly after starting a culprit drug (penicillins, NSAIDs, or PPIs) points to acute interstitial nephritis. Stop the offending antibiotic immediately; corticosteroids are considered if renal function fails to recover."
     },
     {
         "type": "sba",
         "category": "Renal / Urology",
-        "scenario": "A 44-year-old man with hypertension, haematuria, and bilaterally enlarged, ballotable flank masses has multiple bilateral renal cysts on ultrasound. Which life-threatening extrarenal complication is associated with this condition?",
+        "scenario": "A 78-year-old man is found on his bathroom floor after a 14-hour long lie. He has AKI (creatinine 310 µmol/L), K+ 5.9 mmol/L, hypocalcaemia, and dark red-brown urine that tests 3+ for blood on dipstick—yet urine microscopy shows zero red blood cells. Which blood test confirms the underlying cause?",
         "options": [
-            "Intracranial berry aneurysms (subarachnoid haemorrhage)",
-            "Acute aortic dissection",
-            "Pulmonary fibrosis",
-            "Splenic artery rupture",
-            "Primary sclerosing cholangitis"
+            "Serum creatine kinase (CK)",
+            "Serum complement C3 and C4",
+            "Anti-GBM antibodies",
+            "Serum prostate-specific antigen (PSA)",
+            "D-dimer"
         ],
-        "correct_answer": "Intracranial berry aneurysms (subarachnoid haemorrhage)",
-        "explanation": "Hypertension, haematuria, and bilaterally enlarged ballotable kidneys indicate autosomal dominant polycystic kidney disease (ADPKD, PKD1/PKD2 mutations). Important extrarenal associations include intracranial berry aneurysms (risking subarachnoid haemorrhage), hepatic cysts, and mitral valve prolapse."
+        "correct_answer": "Serum creatine kinase (CK)",
+        "explanation": "Dipstick 'blood' reacts with haem groups in both haemoglobin and myoglobin; strongly positive dipstick haem with zero red cells on microscopy after prolonged immobility is a classic clue for myoglobinuria from rhabdomyolysis. A markedly elevated serum CK confirms skeletal muscle breakdown; aggressive IV fluid resuscitation protects against tubular obstruction."
     },
     {
         "type": "sba",
         "category": "Renal / Urology",
-        "scenario": "A 28-year-old male smoker presents with haemoptysis and rapidly progressive glomerulonephritis. Renal biopsy shows linear IgG deposits along the glomerular basement membrane. Which autoantibody causes this syndrome?",
+        "scenario": "A 64-year-old male smoker presents with painless haematuria, a palpable left flank mass, an elevated haemoglobin (188 g/L), and a newly developed left-sided varicocele that fails to empty when he lies flat. What anatomical mechanism explains this varicocele?",
         "options": [
-            "Anti-glomerular basement membrane (anti-GBM) antibodies",
-            "c-ANCA (anti-PR3) antibodies",
-            "p-ANCA (anti-MPO) antibodies",
-            "Anti-double-stranded DNA antibodies",
-            "Anti-phospholipase A2 receptor antibodies"
+            "Tumour thrombus obstructing the left renal vein",
+            "Retroperitoneal fibrosis compressing the femoral vein",
+            "Ectopic parathyroid-hormone-related peptide secretion",
+            "Idiopathic incompetence of the right testicular vein valve",
+            "Obstruction of the inferior mesenteric artery"
         ],
-        "correct_answer": "Anti-glomerular basement membrane (anti-GBM) antibodies",
-        "explanation": "Pulmonary haemorrhage plus rapidly progressive glomerulonephritis with linear IgG immunofluorescence along the glomerular basement membrane confirms Goodpasture's syndrome, caused by anti-GBM antibodies targeting type IV collagen in alveolar and glomerular basement membranes."
+        "correct_answer": "Tumour thrombus obstructing the left renal vein",
+        "explanation": "Painless haematuria, flank mass, and paraneoplastic polycythaemia (ectopic EPO) indicate renal cell carcinoma (RCC). Because the left gonadal vein drains perpendicularly into the left renal vein (unlike the right, which drains straight into the IVC), RCC tumour thrombus invading the left renal vein produces an acute left varicocele that stays engorged when supine."
     },
     {
         "type": "sba",
         "category": "Renal / Urology",
-        "scenario": "A 10-year-old boy develops smoky-brown urine, periorbital oedema, and hypertension 2 weeks after impetigo. Urine microscopy shows dysmorphic red blood cells and red blood cell casts. What does the presence of red cell casts confirm?",
+        "scenario": "A 69-year-old woman with stage 4 CKD (eGFR 22 mL/min/1.73m²) has normocytic anaemia (Hb 94 g/L), serum ferritin 38 µg/L, and transferrin saturation 14%. Before initiating an erythropoiesis-stimulating agent (ESA) such as darbepoetin, what must be addressed first?",
         "options": [
-            "Glomerular bleeding (glomerulonephritis)",
-            "Urothelial bladder carcinoma",
-            "Lower urinary tract infection",
-            "Ureteric calculus",
-            "Acute tubular necrosis"
+            "Correct iron deficiency first with iron replacement",
+            "Transfuse two units of packed red cells",
+            "Start oral vitamin B12 injections without iron",
+            "Refer immediately for haemodialysis",
+            "Start an ESA immediately and recheck iron in 6 months"
         ],
-        "correct_answer": "Glomerular bleeding (glomerulonephritis)",
-        "explanation": "Red blood cell casts form when red cells leak through damaged glomeruli and become moulded inside renal tubules by Tamm-Horsfall protein. Together with dysmorphic RBCs, they confirm glomerular bleeding—here post-streptococcal glomerulonephritis."
+        "correct_answer": "Correct iron deficiency first with iron replacement",
+        "explanation": "Renal anaemia in CKD involves both reduced erythropoietin and iron deficiency; in CKD, ferritin <100 µg/L or transferrin saturation <20% indicates absolute or functional iron deficiency. NICE NG203 mandates replenishing iron stores (usually IV iron in stage 4–5 CKD) before starting an ESA, because ESAs fail without adequate iron and increase thromboembolic/stroke risk."
     },
 
     # =========================================================================
@@ -612,58 +612,58 @@ CLINICAL_QUESTIONS = [
     {
         "type": "sba",
         "category": "Reproductive / Obstetrics & Gynaecology",
-        "scenario": "A 26-year-old woman at 11 weeks gestation presents with severe hyperemesis, vaginal bleeding, a uterus larger than dates, and a beta-hCG of 180,000 IU/L. Pelvic ultrasound shows a classic 'snowstorm' appearance with no fetus. What is the diagnosis?",
+        "scenario": "A 31-year-old woman with chronic hypertension at 34 weeks gestation presents with sudden severe, constant abdominal pain and dark vaginal bleeding. Examination shows a hard, tender 'woody' uterus and fetal bradycardia on CTG (90 bpm). What is the diagnosis?",
         "options": [
-            "Complete hydatidiform mole",
-            "Incomplete miscarriage",
-            "Tubal ectopic pregnancy",
-            "Dichorionic twin pregnancy",
-            "Uterine leiomyoma"
+            "Placental abruption",
+            "Placenta praevia",
+            "Vasa praevia",
+            "Round ligament stretching",
+            "Normal early labour"
         ],
-        "correct_answer": "Complete hydatidiform mole",
-        "explanation": "A uterus larger than gestational dates, markedly elevated beta-hCG, severe hyperemesis, and a 'snowstorm' (vesicular) ultrasound pattern confirm a complete hydatidiform mole. Management is suction evacuation with mandatory serial hCG follow-up to detect gestational trophoblastic neoplasia."
+        "correct_answer": "Placental abruption",
+        "explanation": "Painful third-trimester vaginal bleeding with a tense, tender 'woody' uterus and acute fetal distress (especially on a background of hypertension or smoking) indicates placental abruption. By contrast, placenta praevia typically presents with painless bright red bleeding and a soft, non-tender uterus."
     },
     {
         "type": "sba",
         "category": "Reproductive / Obstetrics & Gynaecology",
-        "scenario": "A 24-year-old woman presents with frothy, offensive yellow-green vaginal discharge and vulval irritation. Speculum examination reveals punctate cervical haemorrhages ('strawberry cervix'). What is the first-line treatment?",
+        "scenario": "A 29-year-old woman with polycystic ovary syndrome (PCOS, BMI 33 kg/m²) has only two menstrual bleeds per year and currently does not wish to conceive. Why do NICE guidelines recommend inducing a withdrawal bleed every 3–4 months (or using a COCP or LNG-IUD)?",
         "options": [
-            "Oral metronidazole",
-            "Oral fluconazole",
-            "Oral doxycycline",
-            "Intramuscular ceftriaxone",
-            "Topical clotrimazole pessary"
+            "To prevent unopposed oestrogen-driven endometrial hyperplasia and cancer",
+            "To shrink ovarian cysts and prevent ovarian torsion",
+            "To cure peripheral insulin resistance",
+            "To preserve ovarian follicle reserve for future IVF",
+            "To prevent uterine leiomyosarcoma"
         ],
-        "correct_answer": "Oral metronidazole",
-        "explanation": "Frothy yellow-green discharge and a 'strawberry cervix' (colpitis macularis) point straight to Trichomonas vaginalis infection. First-line treatment is oral metronidazole (400 mg twice daily for 5–7 days or 2 g single dose), alongside partner notification and treatment."
+        "correct_answer": "To prevent unopposed oestrogen-driven endometrial hyperplasia and cancer",
+        "explanation": "Chronic anovulation in PCOS deprives the endometrium of regular post-ovulatory progesterone while oestrogen continues unopposed—greatly raising the risk of endometrial hyperplasia and adenocarcinoma. Progestogen withdrawal bleeds every 3–4 months, a combined pill, or a levonorgestrel-IUD protect the endometrium."
     },
     {
         "type": "sba",
         "category": "Reproductive / Obstetrics & Gynaecology",
-        "scenario": "A 27-year-old woman reports thin grey-white vaginal discharge with an unpleasant fishy odour worse after intercourse (vaginal pH 5.6). Microscopy shows vaginal epithelial cells heavily coated with bacteria ('clue cells'). What is the diagnosis?",
+        "scenario": "Moments after delivering a 4.3 kg infant and an intact placenta, a 27-year-old woman suffers 900 mL of fresh vaginal bleeding. On abdominal palpation, her uterine fundus feels soft, boggy, and high above the umbilicus. What is the commonest cause and immediate bedside manoeuvre?",
         "options": [
-            "Bacterial vaginosis",
-            "Vulvovaginal candidiasis",
-            "Chlamydia trachomatis",
-            "Neisseria gonorrhoeae",
-            "Atrophic vaginitis"
+            "Uterine atony; immediate uterine massage ('rubbing up the fundus') and IV oxytocin",
+            "Cervical laceration; pack the vagina and observe",
+            "Coagulopathy; await clotting screen before acting",
+            "Uterine inversion; immediate hysterectomy",
+            "Retained placental cotyledon; wait 2 hours before intervening"
         ],
-        "correct_answer": "Bacterial vaginosis",
-        "explanation": "Thin grey-white discharge, vaginal pH >4.5, a fishy amine odour, and 'clue cells' on microscopy fulfil Amsel's criteria for bacterial vaginosis—caused by overgrowth of anaerobic bacteria (e.g. Gardnerella vaginalis) replacing normal lactobacilli."
+        "correct_answer": "Uterine atony; immediate uterine massage ('rubbing up the fundus') and IV oxytocin",
+        "explanation": "A soft, boggy, high fundus with heavy primary postpartum haemorrhage (PPH) accounts for ~70–80% of PPH cases: uterine atony (failure of myometrial fibres to contract and clamp spiral arteries—predisposed by fetal macrosomia). Immediate management is rubbing up a uterine contraction, emptying the bladder, and giving IV oxytocin/ergometrine."
     },
     {
         "type": "sba",
         "category": "Reproductive / Obstetrics & Gynaecology",
-        "scenario": "A 32-year-old woman at 36 weeks gestation has BP 168/112 mmHg, 3+ proteinuria, severe frontal headache, flashing lights, and brisk reflexes with 3 beats of clonus. Which IV drug is given to prevent eclamptic seizures?",
+        "scenario": "A Rhesus-negative woman at 26 weeks gestation suffers blunt abdominal trauma in a minor car collision, with normal fetal movements and CTG. Alongside a maternal Kleihauer-Betke blood test to quantify fetomaternal haemorrhage, what must be administered within 72 hours?",
         "options": [
+            "Intramuscular anti-D immunoglobulin",
+            "Oral prednisolone",
             "Intravenous magnesium sulfate",
-            "Intravenous diazepam",
-            "Intravenous phenytoin",
-            "Intravenous labetalol alone",
-            "Intravenous calcium gluconate"
+            "Intramuscular betamethasone alone",
+            "Maternal Rho(D) vaccination"
         ],
-        "correct_answer": "Intravenous magnesium sulfate",
-        "explanation": "Severe hypertension, proteinuria, visual aura, headache, and clonus indicate severe pre-eclampsia with impending eclampsia. Intravenous magnesium sulfate (4 g loading dose followed by 1 g/hour infusion) is the first-line drug to prevent and treat eclamptic seizures."
+        "correct_answer": "Intramuscular anti-D immunoglobulin",
+        "explanation": "Abdominal trauma after 12–20 weeks is a potentially sensitising event for fetomaternal haemorrhage. Any non-sensitised Rhesus-D negative woman must receive intramuscular anti-D immunoglobulin within 72 hours to prevent alloimmunisation and future haemolytic disease of the newborn—with the Kleihauer test guiding whether extra anti-D is needed."
     },
 
     # =========================================================================
@@ -672,57 +672,57 @@ CLINICAL_QUESTIONS = [
     {
         "type": "sba",
         "category": "Respiratory",
-        "scenario": "After blunt chest trauma, a 29-year-old man becomes acutely hypoxic and hypotensive (BP 78/48 mmHg) with absent right breath sounds, right hyper-resonance, raised JVP, and tracheal deviation to the left. What is the immediate action?",
+        "scenario": "A 39-year-old man with difficult-to-control asthma coughs up thick golden-brown mucus plugs. Investigations reveal marked peripheral eosinophilia, serum total IgE >1,000 kU/L, positive Aspergillus fumigatus IgE, and central (proximal) bronchiectasis on HRCT. What is the diagnosis?",
         "options": [
-            "Immediate needle decompression before chest X-ray",
-            "Urgent portable chest X-ray to confirm the diagnosis",
-            "CT thorax with contrast",
-            "High-flow oxygen and observe for 30 minutes",
-            "Intravenous furosemide"
+            "Allergic bronchopulmonary aspergillosis (ABPA)",
+            "Invasive pulmonary aspergillosis",
+            "Churg-Strauss syndrome (EGPA)",
+            "Cystic fibrosis",
+            "Pulmonary tuberculosis"
         ],
-        "correct_answer": "Immediate needle decompression before chest X-ray",
-        "explanation": "Hypoxia, obstructive shock, unilateral absent breath sounds with hyper-resonance, and contralateral tracheal deviation confirm a tension pneumothorax. This is a clinical diagnosis—never delay life-saving immediate needle decompression (followed by chest drain) for a chest X-ray."
+        "correct_answer": "Allergic bronchopulmonary aspergillosis (ABPA)",
+        "explanation": "Refractory asthma with brown mucus plugs, marked eosinophilia, total IgE >1,000 kU/L, Aspergillus hypersensitivity, and proximal/central bronchiectasis on HRCT confirms ABPA—a hypersensitivity reaction to colonising Aspergillus airways treated with oral prednisolone (often alongside itraconazole to reduce fungal burden)."
     },
     {
         "type": "sba",
         "category": "Respiratory",
-        "scenario": "Ten days after knee replacement, a 56-year-old woman develops sudden pleuritic chest pain, tachycardia, and SpO2 89%. Her ECG shows sinus tachycardia with a deep S wave in lead I, and a Q wave with inverted T wave in lead III (S1Q3T3). What is the definitive diagnostic scan?",
+        "scenario": "A 31-year-old woman presents with fever, painful red nodules over both shins (erythema nodosum), and bilateral ankle swelling. Chest X-ray reveals symmetrical bilateral hilar lymphadenopathy, and serum calcium and ACE are elevated. What is this syndrome?",
         "options": [
-            "CT pulmonary angiogram (CTPA)",
-            "Serum D-dimer alone",
-            "Transthoracic echocardiogram",
-            "High-resolution CT chest",
-            "Plain chest X-ray"
+            "Acute sarcoidosis (Löfgren's syndrome)",
+            "Disseminated tuberculosis",
+            "Hodgkin lymphoma",
+            "Granulomatosis with polyangiitis",
+            "Pulmonary histoplasmosis"
         ],
-        "correct_answer": "CT pulmonary angiogram (CTPA)",
-        "explanation": "Recent orthopaedic surgery, acute pleuritic chest pain, hypoxia, and the classic right-heart-strain S1Q3T3 pattern on ECG point to acute pulmonary embolism. In a high-probability (Wells >4) haemodynamically stable patient, go straight to CTPA rather than D-dimer."
+        "correct_answer": "Acute sarcoidosis (Löfgren's syndrome)",
+        "explanation": "The triad of erythema nodosum, bilateral ankle arthralgia/arthritis, and bilateral hilar lymphadenopathy with fever defines Löfgren's syndrome—an acute presentation of sarcoidosis. Elevated serum calcium occurs because activated macrophages in non-caseating granulomas express 1-alpha-hydroxylase, converting vitamin D to active calcitriol; prognosis is typically excellent."
     },
     {
         "type": "sba",
         "category": "Respiratory",
-        "scenario": "A 65-year-old heavy smoker presents with right shoulder and inner-arm pain, small hand muscle wasting, and right-sided ptosis, miosis, and facial anhidrosis (Horner's syndrome). Where is the underlying tumour located?",
+        "scenario": "A 71-year-old man presents with 18 months of progressive exertional dyspnoea and dry cough. He has pronounced finger clubbing and fine bibasal end-inspiratory 'Velcro-like' crackles. High-resolution CT thorax shows subpleural reticular shadowing with basal 'honeycombing'. What is the diagnosis?",
         "options": [
-            "Apex of the right lung (Pancoast tumour)",
-            "Left main bronchus",
-            "Posterior mediastinum",
-            "Right lower lobe",
-            "Anterior diaphragmatic pleura"
-        ],
-        "correct_answer": "Apex of the right lung (Pancoast tumour)",
-        "explanation": "Horner's syndrome (ptosis, miosis, anhidrosis from sympathetic chain invasion) plus C8–T1 brachial plexus hand wasting and shoulder pain in a smoker is the classic presentation of an apical lung cancer—a Pancoast tumour."
-    },
-    {
-        "type": "sba",
-        "category": "Respiratory",
-        "scenario": "A 74-year-old man wakes gasping for air with pink frothy sputum and bilateral basal crackles. Chest X-ray shows cardiomegaly, upper lobe venous diversion, Kerley B lines, and bilateral perihilar 'bat's wing' shadowing. What is the diagnosis?",
-        "options": [
-            "Acute cardiogenic pulmonary oedema",
-            "Community-acquired pneumonia",
             "Idiopathic pulmonary fibrosis",
-            "Bilateral pulmonary emboli",
-            "Mesothelioma"
+            "Hypersensitivity pneumonitis",
+            "Chronic obstructive pulmonary disease",
+            "Bronchiectasis",
+            "Pneumocystis jirovecii pneumonia"
         ],
-        "correct_answer": "Acute cardiogenic pulmonary oedema",
-        "explanation": "Pink frothy sputum with the classic ABCDE chest X-ray findings—Alveolar 'bat's wing' oedema, Kerley B lines (interstitial septal lines), Cardiomegaly, upper lobe Diversion, and pleural Effusions—confirms acute cardiogenic pulmonary oedema."
+        "correct_answer": "Idiopathic pulmonary fibrosis",
+        "explanation": "Progressive breathlessness, dry cough, clubbing, fine Velcro-like basal crackles, and a usual interstitial pneumonia (UIP) pattern of basal subpleural honeycombing and traction bronchiectasis on HRCT identify idiopathic pulmonary fibrosis (IPF). Antifibrotics (pirfenidone or nintedanib) slow lung function decline."
+    },
+    {
+        "type": "sba",
+        "category": "Respiratory",
+        "scenario": "A 73-year-old retired shipyard plumber presents with dull right chest pain, progressive breathlessness, weight loss, and a blood-stained right pleural effusion. CT thorax shows calcified pleural plaques and nodular circumferential pleural thickening encasing the right lung. What is the diagnosis?",
+        "options": [
+            "Malignant mesothelioma",
+            "Benign asbestos pleural effusion",
+            "Small cell lung carcinoma",
+            "Empyema",
+            "Asbestosis alone"
+        ],
+        "correct_answer": "Malignant mesothelioma",
+        "explanation": "Occupational asbestos exposure (often 20–40 years earlier), dull chest pain, weight loss, bloody effusion, and circumferential nodular pleural thickening encasing the lung point to malignant mesothelioma (calcified plaques indicate prior asbestos exposure, not malignancy themselves). Unfortunately prognosis remains poor."
     }
 ]

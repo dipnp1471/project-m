@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Professional Dilemmas (4 Questions: 2 Ranking, 2 Selection)
-Concise, high-yield GMC Good Medical Practice scenarios tailored for online publishing.
+Concise, high-yield GMC Good Medical Practice and MSRA SJT scenarios.
 """
 
 ADDITIONAL_QUESTIONS = [
@@ -12,43 +12,43 @@ ADDITIONAL_QUESTIONS = [
         "exam": "MSRA",
         "type": "ranking",
         "category": "Professional Dilemmas",
-        "scenario": "You are a GP. A mature 15-year-old girl asks for the contraceptive pill without telling her parents. She understands your advice, refuses to inform them, will continue having sex with her 16-year-old boyfriend regardless, and there are no safeguarding concerns.\n\nRank the appropriateness of the following actions (1 = Most appropriate; 5 = Least appropriate).",
+        "scenario": "You are a GP. A 34-year-old woman breaks down during a consultation for facial bruising and discloses that her partner hits her at home, where their children aged 3 and 5 also live. She begs you not to tell anyone or call the police.\n\nRank the appropriateness of the following actions (1 = Most appropriate; 5 = Least appropriate).",
         "options": [
-            "Assess her against the Fraser guidelines, prescribe contraception confidentially, and encourage her gently to talk to her parents when ready.",
-            "Explore her sexual health risks, offer STI screening, and document her Fraser competence clearly in the notes.",
-            "Arrange a confidential follow-up appointment to review side effects and support.",
-            "Refuse to prescribe contraception unless she brings a parent to her next appointment.",
-            "Phone her mother after she leaves to inform her that her daughter is sexually active."
+            "Listen empathetically, assess her immediate physical safety, and offer specialist domestic abuse support contacts.",
+            "Explain sensitively that because young children live in the home, you have a statutory safeguarding duty to share concerns with Children's Social Care.",
+            "Document her disclosures and examination findings objectively on a body map, and consult your practice safeguarding lead.",
+            "Promise complete confidentiality and avoid any safeguarding referral to keep her trust.",
+            "Phone her partner directly after clinic to confront him about the assault."
         ],
         "correct_answer": [
-            "Assess her against the Fraser guidelines, prescribe contraception confidentially, and encourage her gently to talk to her parents when ready.",
-            "Explore her sexual health risks, offer STI screening, and document her Fraser competence clearly in the notes.",
-            "Arrange a confidential follow-up appointment to review side effects and support.",
-            "Refuse to prescribe contraception unless she brings a parent to her next appointment.",
-            "Phone her mother after she leaves to inform her that her daughter is sexually active."
+            "Listen empathetically, assess her immediate physical safety, and offer specialist domestic abuse support contacts.",
+            "Explain sensitively that because young children live in the home, you have a statutory safeguarding duty to share concerns with Children's Social Care.",
+            "Document her disclosures and examination findings objectively on a body map, and consult your practice safeguarding lead.",
+            "Promise complete confidentiality and avoid any safeguarding referral to keep her trust.",
+            "Phone her partner directly after clinic to confront him about the assault."
         ],
-        "explanation": "Under the Fraser guidelines (Gillick competence), a doctor may lawfully provide confidential contraception to an under-16 if she understands the advice, cannot be persuaded to tell her parents, is likely to continue having sex, her health would suffer without it, and it is in her best interests. Phoning her mother breaches confidentiality."
+        "explanation": "Under GMC safeguarding guidance: (1) Prioritise compassionate safety assessment and domestic abuse signposting. (2) Be transparent that safeguarding children at risk overrides adult confidentiality—you must refer to Children's Social Care. (3) Keep objective body-mapped records and seek safeguarding lead input. (4) Promising secrecy puts the children at harm. (5) Confronting the perpetrator directly can severely endanger the woman and her children."
     },
     {
         "exam": "MSRA",
         "type": "ranking",
         "category": "Professional Dilemmas",
-        "scenario": "Before an afternoon outpatient clinic, you smell alcohol on your registrar's breath and notice her speech is slightly slurred. When you speak to her privately, she insists she only had one glass at lunch and is fine to see patients.\n\nRank the appropriateness of the following actions (1 = Most appropriate; 5 = Least appropriate).",
+        "scenario": "You are an FY2 doctor. On Sunday evening, your sister-in-law texts asking you to write a private prescription for amoxicillin for her 4-year-old son, who has had an earache since Friday, so she can avoid taking him to out-of-hours care.\n\nRank the appropriateness of the following actions (1 = Most appropriate; 5 = Least appropriate).",
         "options": [
-            "Express your concern calmly in private, advise her not to see patients, and escalate immediately to the clinic consultant or clinical director.",
-            "Ensure patients booked into her clinic are safely reviewed by other clinicians or appropriately rescheduled.",
-            "Document your objective observations factually and confidentially.",
-            "Allow her to run the clinic alone as long as she drinks black coffee first.",
-            "Gossip about her drinking to the nursing staff in the clinic corridor."
+            "Politely decline to prescribe for a family member, explaining GMC guidance, and advise her to contact NHS 111 or the out-of-hours GP.",
+            "Advise her on safe weight-based analgesia (paracetamol/ibuprofen) and clear red-flag symptoms requiring urgent review.",
+            "Remind her to mention any antibiotic allergies or medical history to the assessing clinician.",
+            "Write a private prescription after asking her to send a video of the child's throat.",
+            "Ask a hospital colleague to sign a blank prescription in your name so your sister-in-law can collect amoxicillin."
         ],
         "correct_answer": [
-            "Express your concern calmly in private, advise her not to see patients, and escalate immediately to the clinic consultant or clinical director.",
-            "Ensure patients booked into her clinic are safely reviewed by other clinicians or appropriately rescheduled.",
-            "Document your objective observations factually and confidentially.",
-            "Allow her to run the clinic alone as long as she drinks black coffee first.",
-            "Gossip about her drinking to the nursing staff in the clinic corridor."
+            "Politely decline to prescribe for a family member, explaining GMC guidance, and advise her to contact NHS 111 or the out-of-hours GP.",
+            "Advise her on safe weight-based analgesia (paracetamol/ibuprofen) and clear red-flag symptoms requiring urgent review.",
+            "Remind her to mention any antibiotic allergies or medical history to the assessing clinician.",
+            "Write a private prescription after asking her to send a video of the child's throat.",
+            "Ask a hospital colleague to sign a blank prescription in your name so your sister-in-law can collect amoxicillin."
         ],
-        "explanation": "GMC Good Medical Practice requires doctors to act promptly if a colleague's health or performance puts patients at risk. Speak privately, escalate immediately to a senior clinician to protect patients, ensure safe clinic cover, and keep factual records rather than ignoring the risk or gossiping."
+        "explanation": "GMC *Good practice in prescribing* states you must not prescribe for yourself or anyone with whom you have a close personal relationship except in emergencies—objectivity is compromised and ear infections require proper otoscopy and medical records. Offer general analgesia/red-flag safety advice while declining the prescription."
     },
 
     # ==========================================
@@ -58,44 +58,44 @@ ADDITIONAL_QUESTIONS = [
         "exam": "MSRA",
         "type": "selection",
         "category": "Professional Dilemmas",
-        "scenario": "A 79-year-old man with terminal metastatic lung cancer and full capacity asks you about CPR if his heart stops. Before you answer, his daughter pulls you aside and demands you sign a DNACPR form without telling him.\n\nSelect the THREE most appropriate actions.",
+        "scenario": "While preparing a joint sepsis audit poster with a fellow FY2 doctor for a regional conference, you notice he added 15 fabricated patient entries claiming 100% timely antibiotic delivery so your results look more impressive.\n\nSelect the THREE most appropriate actions.",
         "options": [
-            "Explain empathetically to the daughter that a capacitous patient must be involved in discussions about his own resuscitation status.",
-            "Hold a sensitive, honest conversation with the patient about his prognosis, the realistic outcomes of CPR, and his wishes.",
-            "Document the discussion, his preferences, and any DNACPR decision clearly in the notes and inform the consultant.",
-            "Sign the DNACPR form secretly without telling the patient to spare his feelings.",
-            "Allow the daughter to sign the DNACPR form on her father's behalf.",
-            "Promise the patient that CPR will definitely restart his heart and cure him.",
-            "Avoid discussing resuscitation altogether and leave it for the night on-call team.",
-            "Order the daughter to leave the hospital immediately."
+            "Speak to your colleague privately right away, point out the discrepancy, and insist the fabricated data be removed.",
+            "Escalate the concern to your audit supervisor or supervising consultant if he refuses or fails to correct the dataset immediately.",
+            "Refuse to submit the abstract or put your name on any poster containing inaccurate or fabricated data.",
+            "Submit the poster as it is so neither of your portfolios loses points for the conference.",
+            "Delete the 15 rows silently without telling your colleague or your supervisor.",
+            "Fabricate 15 matching paper drug charts on the ward to support the spreadsheet.",
+            "Ignore it because local audit data is rarely checked by conference judges.",
+            "Name and shame the colleague in the hospital doctors' group chat."
         ],
         "correct_answer": [
-            "Explain empathetically to the daughter that a capacitous patient must be involved in discussions about his own resuscitation status.",
-            "Hold a sensitive, honest conversation with the patient about his prognosis, the realistic outcomes of CPR, and his wishes.",
-            "Document the discussion, his preferences, and any DNACPR decision clearly in the notes and inform the consultant."
+            "Speak to your colleague privately right away, point out the discrepancy, and insist the fabricated data be removed.",
+            "Escalate the concern to your audit supervisor or supervising consultant if he refuses or fails to correct the dataset immediately.",
+            "Refuse to submit the abstract or put your name on any poster containing inaccurate or fabricated data."
         ],
-        "explanation": "Following the Tracey judgement and GMC end-of-life guidance, clinicians have a legal and ethical duty to involve a capacitous patient when making a DNACPR decision—and relatives cannot override a capacitous patient's autonomy. Hold an empathetic, honest conversation with the patient and document it clearly."
+        "explanation": "GMC *Good Medical Practice* demands complete honesty and probity in research, audits, and publications—falsifying data masks real sepsis delays and risks fitness-to-practise proceedings. Confront the colleague privately first, refuse to attach your name to falsified work, and escalate to your clinical/audit supervisor."
     },
     {
         "exam": "MSRA",
         "type": "selection",
         "category": "Professional Dilemmas",
-        "scenario": "Three times this week, your acute medical ward has been left dangerously understaffed overnight, directly contributing to delayed sepsis antibiotics and an unwitnessed patient fall.\n\nSelect the THREE most appropriate actions.",
+        "scenario": "You are a GP trainee seeing a 62-year-old woman who speaks limited English for 6 weeks of postmenopausal bleeding. Her 11-year-old grandson has come with her and offers to translate everything during the consultation and examination.\n\nSelect the THREE most appropriate actions.",
         "options": [
-            "Submit clinical incident reports (Datix) documenting the unsafe staffing levels and resulting patient safety incidents.",
-            "Escalate your concerns formally to the ward consultant, clinical director, and Freedom to Speak Up Guardian.",
-            "Prioritise sickest patients safely on shift and escalate immediately to the night site manager whenever staffing becomes unsafe.",
-            "Post details of the understaffed ward and patient fall publicly on social media to force change.",
-            "Say nothing because understaffing is normal across the NHS.",
-            "Walk off the ward mid-shift without handing over your patients.",
-            "Falsify antibiotic administration times so the sepsis audit looks compliant.",
-            "Tell relatives to sue the hospital trust."
+            "Politely decline using the 11-year-old child to translate for an intimate and potentially serious consultation.",
+            "Arrange an accredited professional telephone or face-to-face medical interpreter before taking the full history.",
+            "Explain the need for an urgent 2-week wait gynaecology referral clearly via the professional interpreter and document this.",
+            "Proceed using the 11-year-old grandson to translate the gynaecological history and transvaginal scan explanation to save time.",
+            "Ask the grandson to translate while you perform the bimanual and speculum examination.",
+            "Reschedule the patient without an interpreter and tell her to bring an adult neighbour instead.",
+            "Send her home with reassurance because post-menopausal spotting is normal.",
+            "Hand her an English-only leaflet on endometrial cancer without using an interpreter."
         ],
         "correct_answer": [
-            "Submit clinical incident reports (Datix) documenting the unsafe staffing levels and resulting patient safety incidents.",
-            "Escalate your concerns formally to the ward consultant, clinical director, and Freedom to Speak Up Guardian.",
-            "Prioritise sickest patients safely on shift and escalate immediately to the night site manager whenever staffing becomes unsafe."
+            "Politely decline using the 11-year-old child to translate for an intimate and potentially serious consultation.",
+            "Arrange an accredited professional telephone or face-to-face medical interpreter before taking the full history.",
+            "Explain the need for an urgent 2-week wait gynaecology referral clearly via the professional interpreter and document this."
         ],
-        "explanation": "Under GMC *Raising and acting on concerns about patient safety* guidance, you have a duty to report unsafe staffing through proper governance channels (Datix, senior clinical leaders, Freedom to Speak Up Guardian) while maintaining immediate patient safety on shift—never falsifying records or breaching confidentiality online."
+        "explanation": "Children should never be used as medical interpreters—especially for intimate symptoms or possible malignancy (here postmenopausal bleeding requires an urgent 2-week wait referral)—as it breaches safeguarding, causes distress, and risks inaccurate translation. Always use a trained professional interpreter and document clearly."
     }
 ]
