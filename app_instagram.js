@@ -992,7 +992,7 @@ ${explanationText}
 🌐 Practice and track questions for free on our companion question bank website at:
 👉 https://${instaState.websiteUrl} (Link in bio!)
 
-#MSRA #MedicalExam #MedEd #NHS #JuniorDoctor #GPST #Revision ${instaState.handle}`;
+#MedicalEducation #UKGuidelines #UKMLA #MSRA #AKT ${instaState.handle}`;
 }
 
 function copyInstagramCaption(customText = null) {
